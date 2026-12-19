@@ -1,4 +1,6 @@
-# printableboardgame.com
+# Cut & Deal (printableboardgame.com)
+
+The brand name is **Cut & Deal**. The web address stays printableboardgame.com.
 
 Storefront for our print-at-home board games. Last Cast is the first game; more will follow.
 
