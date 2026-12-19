@@ -20,4 +20,4 @@ Storefront for our print-at-home board games. Last Cast is the first game; more 
 
 ## Still to do
 - Turn on GitHub Pages: Settings > Pages > Branch `main`, folder `/ (root)`, then Enforce HTTPS.
-- Add the Payhip checkout link for Last Cast ($12) and a contact email in `site.js`.
+- Add a contact email in `site.js`. (Last Cast checkout is live: https://payhip.com/b/uY4LC)
