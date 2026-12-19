@@ -1,6 +1,7 @@
-import os
+import os,hashlib
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOM='https://printableboardgame.com/'
+V=lambda f:f+'?v='+hashlib.md5(open(OUT+'/'+f,'rb').read()).hexdigest()[:8]
 GAMES=[dict(id='lastCast',page='last-cast.html',name='Last Cast',kind='Push your luck',players='2 to 4 players',ages='Ages 10 and up',time='About 60 minutes',img='cover',alt='Last Cast box art: an angler at sunrise with a big redfish chasing a shrimp below',blurb='A one-day fishing tournament. Pick your bait in secret, run your boat and keep casting until you dare to stop.')]
 mark='<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="5" width="18" height="25" rx="3" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3.600 2.400" transform="rotate(-9 13 17.500)"/><rect x="13" y="6" width="18" height="25" rx="3" fill="#ffc72c" stroke="#0f463c" stroke-width="1.500" transform="rotate(9 22 18.500)"/><path d="M22 12.500l4.200 6-4.200 6-4.200-6z" fill="#0f463c" transform="rotate(9 22 18.500)"/></svg>'
 def page(f,title,desc,body,cur,search,style='',script='',img='og.jpg'):
@@ -19,16 +20,16 @@ def page(f,title,desc,body,cur,search,style='',script='',img='og.jpg'):
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;family=Lilita+One&amp;display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="{V('site.css')}">
 <style>{style}</style>
 </head>
 <body>
-<header><div class="w"><a class="logo" href="index.html">{mark}<span>Cut &amp; Deal<small>Board games you print at home</small></span></a><nav aria-label="Main">{nav}</nav></div></header>
+<header><div class="w"><a class="logo" href="index.html">{mark}<span>Cut &amp; Deal <small>Board games you print at home</small></span></a><nav aria-label="Main">{nav}</nav></div></header>
 <main>
 {body}
 </main>
 <footer><div class="w"><div><p class="logo">Cut &amp; Deal</p><p style="margin-top:10px">Board games you print at home</p></div><p class="row"><a href="index.html#games">All games</a><a href="print-guide.html">How to print</a><a href="terms.html">Terms and refunds</a></p></div></footer>
-<script src="site.js"></script>
+<script src="{V('site.js')}"></script>
 {script}
 </body>
 </html>'''
@@ -133,7 +134,7 @@ page('print-guide.html','How to print a board game | Cut &amp; Deal','How to pri
 @media(max-width:820px){.g,.set{grid-template-columns:1fr}.g>div:last-child{padding-bottom:22px}.g img{width:44%}}''')
 page('terms.html','Terms and refunds | Cut &amp; Deal','License, refund and privacy terms for Cut &amp; Deal.','''
 <section class="mat"><div class="w sec" style="padding-block:48px"><h1>Terms and refunds</h1></div></section><section class="sec"><div class="w tm"><h2>What you’re buying</h2><p>You’re buying digital PDF files. We don’t ship a printed game. You’ll get a download link after you pay.</p><h2>How you can use the files</h2><p>Print as many copies as you like for yourself and your household. You can’t share, post or resell the files, or sell printed copies, without our written permission.</p><h2>Refunds</h2><p>If the files won’t open or print correctly, tell us within 14 days of buying. We’ll fix the problem or refund you.</p><h2>Privacy</h2><p>This website doesn’t use tracking cookies or collect personal information. The fonts load from Google. When you buy, our checkout provider collects what it needs to take your payment and send your files, under its own privacy policy.</p><h2>Contact</h2><p data-email>Reply to your order email and we’ll help.</p></div></section>''','terms.html','Terms page for a shop that sells print-at-home board games: what the download is, personal use license, refunds and privacy.','.tm h2{font-size:28px;margin:34px 0 10px}.tm h2:first-child{margin-top:0}')
-open(OUT+'/404.html','w').write(open(OUT+'/terms.html').read().split('<main>')[0].replace('Terms and refunds | Cut &amp; Deal</title>','Page not found</title>').replace('href="site.css"','href="/site.css"').replace('<head>','<head><base href="/">')+'<main><section class="mat"><div class="w sec"><h1>That page isn’t here</h1><p style="margin:18px 0 26px">It may have moved. Start from the games page.</p><a class="btn" href="/">See the games</a></div></section></main></body></html>')
+open(OUT+'/404.html','w').write(open(OUT+'/terms.html').read().split('<main>')[0].replace('Terms and refunds | Cut &amp; Deal</title>','Page not found</title>').replace('href="site.css','href="/site.css').replace('<head>','<head><base href="/">')+'<main><section class="mat"><div class="w sec"><h1>That page isn’t here</h1><p style="margin:18px 0 26px">It may have moved. Start from the games page.</p><a class="btn" href="/">See the games</a></div></section></main></body></html>')
 open(OUT+'/CNAME','w').write('printableboardgame.com\n');open(OUT+'/.nojekyll','w').write('')
 open(OUT+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {DOM}sitemap.xml\n')
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{DOM}{p}</loc></url>' for p in ['']+[g['page'] for g in GAMES]+['print-guide.html','terms.html'])+'</urlset>\n')
