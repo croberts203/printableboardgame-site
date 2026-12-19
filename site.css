@@ -25,3 +25,5 @@ footer p{margin:0}details{border-bottom:1px solid #cbd9d3}summary{cursor:pointer
 .note{font-size:15px;color:var(--soft)}
 @media(max-width:640px){header .w{padding-block:10px;gap:4px}nav{margin-inline:-12px}nav a{padding:10px}header{position:static}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.logo span{display:block;line-height:1.05}.logo small{display:block;margin-top:4px;font:600 14px/1.2 Figtree,system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
