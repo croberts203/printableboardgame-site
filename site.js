@@ -2,7 +2,7 @@
 const STORE = {
   lastCast: { url: 'https://payhip.com/b/uY4LC', price: '$12' },
   // Add one line here for each new game.
-  email: '',
+  email: 'chris@printableboardgame.com',
 };
 {
   for (const b of document.querySelectorAll('[data-buy]')) {
