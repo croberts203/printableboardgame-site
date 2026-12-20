@@ -14,6 +14,13 @@ Storefront for our print-at-home board games. Last Cast is the first game; more 
 2. Add its pictures to `img/` and its free rulebook to `files/`.
 3. Add a line for it in `STORE` in `site.js`. A buy button says "On sale soon" until its `url` is filled in.
 
+## Companion app (`app/`)
+- Lives at printableboardgame.com/app/. Free and optional: every game must play fully on paper. No purchases inside the app.
+- One app for all games. `app/lastcast.js` holds the Last Cast rules and scoring, `app/app.js` the screens. `tools/build.py` doesn't touch this folder.
+- After any change to `app/`, raise `VERSION` in `app/sw.js`, or phones keep the old copy. New files also go in its `FILES` list.
+- Test the scoring with `node tools/test-lastcast.js`.
+- It isn't linked from the store yet. To launch, remove the `noindex` line in `app/index.html` and link to it.
+
 ## Rules
 - This repository is public. Never add paid game files here. The checkout service delivers them.
 - Every game promises clear rules with an example turn, all pieces on paper, cards with or without backs, and a personal-use license.

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cut &amp; Deal companion</title>
+<meta name="claude:search" content="Companion app for Cut &amp; Deal print-at-home board games, starting with Last Cast. Captains log the fish they land and the app tracks the hour, tide, lead captain, race bonuses, weigh-in, season standings and a searchable rulebook. Green cutting-mat look with painted fish.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free score keeper, rules lookup and season standings for Cut &amp; Deal board games.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f463c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><button class="logo" data-a="go" data-v="home" id="logo"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="5" width="18" height="25" rx="3" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3.600 2.400" transform="rotate(-9 13 17.500)"/><rect x="13" y="6" width="18" height="25" rx="3" fill="#ffc72c" stroke="#0f463c" stroke-width="1.500" transform="rotate(9 22 18.500)"/><path d="M22 12.500l4.200 6-4.200 6-4.200-6z" fill="#0f463c" transform="rotate(9 22 18.500)"/></svg><span>Cut &amp; Deal</span></button><button class="undo" data-a="undo" id="undo" hidden>Undo</button></header>
+<main id="main" tabindex="-1"><noscript>This app needs JavaScript turned on.</noscript></main>
+<nav id="nav" aria-label="Main"></nav>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<p id="toast" role="status"></p>
+<script src="lastcast.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
