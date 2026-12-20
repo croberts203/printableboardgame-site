@@ -1,6 +1,7 @@
 /* Store settings. Paste the checkout link between the quotes to open the store. */
 const STORE = {
   lastCast: { url: 'https://payhip.com/b/uY4LC', price: '$12' },
+  deadhead: { url: '', price: '$12' },
   // Add one line here for each new game.
   email: 'chris@printableboardgame.com',
 };

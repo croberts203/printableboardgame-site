@@ -4,7 +4,8 @@ DOM='https://printableboardgame.com/'
 V=lambda f:f+'?v='+hashlib.md5(open(OUT+'/'+f,'rb').read()).hexdigest()[:8]
 # Category tabs on the games list. A game's kind must be one of these. Keep app/app.js CATS the same.
 CATS=['Push your luck','Resource management','Party games','Puzzle games']
-GAMES=[dict(id='lastCast',page='last-cast.html',name='Last Cast',kind='Push your luck',players='2 to 4 players',ages='Ages 10 and up',time='About 60 minutes',img='cover',alt='Last Cast box art: an angler at sunrise with a big redfish chasing a shrimp below',blurb='A one-day fishing tournament. Pick your bait in secret, run your boat and keep casting until you dare to stop.')]
+GAMES=[dict(id='lastCast',page='last-cast.html',name='Last Cast',kind='Push your luck',players='2 to 4 players',ages='Ages 10 and up',time='About 60 minutes',img='cover',alt='Last Cast box art: an angler at sunrise with a big redfish chasing a shrimp below',blurb='A one-day fishing tournament. Pick your bait in secret, run your boat and keep casting until you dare to stop.'),
+       dict(id='deadhead',page='deadhead.html',name='Deadhead',kind='Resource management',players='2 to 4 players',ages='Ages 10 and up',time='About 60 minutes',img='dh/cover',alt='Deadhead box art: a red semi truck on a wet highway at sunset',blurb='Haul freight across the country for 12 days. Line up your next load before you drop this one, because every empty mile costs you.')]
 mark='<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="5" width="18" height="25" rx="3" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3.600 2.400" transform="rotate(-9 13 17.500)"/><rect x="13" y="6" width="18" height="25" rx="3" fill="#ffc72c" stroke="#0f463c" stroke-width="1.500" transform="rotate(9 22 18.500)"/><path d="M22 12.500l4.200 6-4.200 6-4.200-6z" fill="#0f463c" transform="rotate(9 22 18.500)"/></svg>'
 def page(f,title,desc,body,cur,search,style='',script='',img='og.jpg'):
     nav=''.join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h,t in (('index.html','Games'),('print-guide.html','How to print'),('terms.html','Terms')))
@@ -141,6 +142,72 @@ page('last-cast.html','Last Cast printable board game | Cut &amp; Deal','Last Ca
   fresh();
 }
 </script>''')
+DHC=[('pottery','Pottery dry van load'),('green_chiles','Green chiles reefer load'),('strawberries','Strawberries reefer load'),('ice_cream','Ice cream reefer load'),('steel_beams','Steel beams flatbed load'),('lumber','Lumber flatbed load'),('hay_bales','Hay bales flatbed load'),('laptops','Laptops dry van load'),('blizzard','Blizzard road card'),('hot_market','Hot Market road card'),('pulled_over','Pulled Over inspection card'),('flatbed_trailer','Flatbed Trailer upgrade card'),('shortcut','Shortcut dispatch card')]
+page('deadhead.html','Deadhead printable board game | Cut &amp; Deal','Deadhead is a print-at-home trucking board game for 2 to 4 players. Haul freight across the country for 12 days and never drive empty if you can help it.',f'''
+<section class="hero mat"><div class="w"><div><p class="crumb"><a href="index.html#games">All games</a></p><h1>Deadhead</h1><p>Every empty mile costs you. Haul freight coast to coast for 12 days, line up your next load before you drop this one, and keep your tank full.</p><ul class="facts"><li>2 to 4 players</li><li>Ages 10 and up</li><li>About 60 minutes</li></ul><div class="row" style="margin-top:26px"><a class="btn" data-buy="deadhead" href="#box">Buy the files</a><a class="btn two" href="files/Deadhead_Rulebook.pdf">Read the rulebook (PDF)</a></div></div>
+<div class="cv">{I('dh/cover','Deadhead box art: a red semi truck on a wet highway at sunset, with mountains behind',1000,1000)}</div></div></section>
+<section class="sec"><div class="w"><h2>Plan a run</h2><p style="margin-top:12px">It’s day 4 and you’re in Kansas City with an empty dry van trailer. Fuel is $1 a block today, and you can drive 4 blocks a day. Book a load, then book the next one before you drop it off.</p>
+<div class="play mat" id="play"><p class="step" id="step"></p><div class="lds" id="lds"></div><div class="bar"><p class="say" role="status" aria-live="polite" id="say"></p><button class="btn two" id="again" type="button" hidden>Plan another run</button></div></div></div></section>
+<section class="sec pale"><div class="w how"><div><h2>How a day on the road goes</h2><ol><li><b>Flip a road card.</b> It sets the fuel price and brings blizzards, hot markets or road work.</li><li><b>Book a load.</b> Pick from the row before someone else grabs it.</li><li><b>Drive.</b> Every block costs fuel. Blocks with nothing on your trailer earn nothing.</li><li><b>Deliver on time.</b> Late loads lose pay every day.</li><li><b>Grow your fleet.</b> Buy reefer and flatbed trailers for the best-paying freight.</li></ol></div>{I('dh/board','The Deadhead board: a painted map of the United States with 18 cities joined by roads, and a 12-day track',1600,1144)}</div></section>
+<section class="sec"><div class="w"><h2>60 loads to haul</h2><p style="margin-top:12px">Pottery out of Albuquerque, chiles to New York, steel beams out of Dallas. Every card is a painted scene.</p><div class="fish" tabindex="0" aria-label="Deadhead cards, scroll sideways">{''.join(I('dh/'+n,a,460,660,'loading="lazy"') for n,a in DHC)}</div></div></section>
+<section class="sec mat" id="box"><div class="w box"><div><h2>What you get</h2><ul class="list"><li><b>108 cards:</b> 60 loads in three trailer types, plus road, inspection, upgrade and dispatch cards</li><li><b>20 by 14 inch board,</b> on four Letter pages or as one poster for a print shop</li><li><b>Driver mats</b> to track fuel, empty blocks and deliveries</li><li><b>Trucks, markers and play money</b></li><li><b>8-page rulebook</b> with a worked example</li><li><b>Score sheets</b></li></ul><p><b>Print only what you need.</b> Pick 2, 3 or 4 players and get one file with just the pieces your group uses: 22 to 25 sheets with card fronts only.</p><p>You get one download. It’s a digital product, so nothing is shipped.</p></div><div class="cta"><p class="pr" data-price="deadhead">$12</p><p>One payment. Print it as often as you like for your own table.</p><a class="btn" data-buy="deadhead" href="#box">Buy the files</a></div></div></section>
+<section class="sec"><div class="w qa"><h2>Questions</h2><div><details><summary>What do I need to make it?</summary><p>A color printer, US Letter paper or cardstock, and scissors or a paper trimmer. Card sleeves and foam board for the board are optional.</p></details><details><summary>How many pages is it?</summary><p>22 sheets for 2 players, 24 for 3 and 25 for 4, with card fronts only. The 8-page rulebook is separate, and you can read it on a screen.</p></details><details><summary>How do I pick my number of players?</summary><p>Unzip the download and open Start Here. Pick your players and how you’ll print the cards, and it opens the right file. Page 1 lists every piece to cut out.</p></details><details><summary>Do I need to know anything about trucking?</summary><p>No. Every card tells you what it does. The rulebook explains the few trucking words, like reefer.</p></details><details><summary>Can I make copies for friends?</summary><p>Print as many as you like for your own household. Please don’t share the files or sell copies. Send your friends here instead.</p></details><details><summary>How was the art made?</summary><p>The paintings were made with AI image tools. The game design, rules and layout were built around them.</p></details></div></div></section>''','deadhead.html','Product page for Deadhead, a print-at-home trucking board game. It has a small playable demo of planning two loads, sample cards, the board, what is in the download and questions. Green cutting-mat look.',HERO+'''
+.hero .crumb{font-size:16px;margin:0 0 12px}.cv img{border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.4);transform:rotate(2deg);max-width:min(100%,520px);margin-inline:auto}.hero .facts{margin-top:0}
+.play{border-radius:14px;padding:clamp(16px,3vw,30px);margin-top:24px}.step{margin:0 0 6px;font-size:20px;font-weight:700}
+.lds{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;padding-block:14px}
+.ld{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;color:#16251f;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:170px;border:3px solid transparent}.ld:hover,.ld:focus-visible{border-color:#ffc72c}.ld:focus-visible{outline:3px solid #ffc72c;outline-offset:3px}
+.ld .h{background:var(--t);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:7px 12px;font-weight:700}.ld .h b{font:400 26px/1 "Lilita One",sans-serif}.ld .b{padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:16px}.ld .b strong{font-size:19px}.ld .e{margin-top:auto;font-weight:700;color:#7a2a22}.ld .e.z{color:#2c6e3f}
+.ld[disabled]{cursor:default;opacity:.55}.ld[disabled]:hover{border-color:transparent}.ld.on{border-color:#ffc72c}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 4px}.tot div{background:rgba(255,255,255,.12);border-radius:10px;padding:12px 14px}.tot b{display:block;font:400 34px/1.1 "Lilita One",sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}.say{margin:0;font-size:19px;font-weight:700;flex:1 1 300px}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,60px);align-items:center}.how ol{padding-left:22px;margin:20px 0 0}.how li{margin-bottom:12px}.how img{border-radius:6px;box-shadow:0 8px 26px rgba(15,70,60,.22)}
+.fish{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:20px 4px 22px}.fish img{flex:0 0 210px;width:210px;scroll-snap-align:start;border-radius:10px;box-shadow:0 5px 14px rgba(15,70,60,.22)}
+.box{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}.list{padding-left:22px;margin:20px 0}.list li{margin-bottom:9px}.cta{background:#fff;color:var(--ink);border-radius:8px;padding:30px}.cta .btn{width:100%}.pr{font:400 64px/1 "Lilita One",sans-serif;margin-bottom:12px}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(24px,5vw,70px)}
+@media(max-width:820px){.how,.box,.qa{grid-template-columns:1fr}}''','''<script>
+{
+  const D = {"KC":{"KC":0,"MEM":2,"DAL":2,"SLC":4,"DEN":2,"CHI":2,"MSP":2,"COL":3,"PHX":6,"JAX":4},"MEM":{"KC":2,"MEM":0,"DAL":2,"SLC":6,"DEN":4,"CHI":2,"MSP":4,"COL":2,"PHX":6,"JAX":2},"DAL":{"KC":2,"MEM":2,"DAL":0,"SLC":6,"DEN":4,"CHI":4,"MSP":4,"COL":4,"PHX":4,"JAX":4},"SLC":{"KC":4,"MEM":6,"DAL":6,"SLC":0,"DEN":2,"CHI":6,"MSP":5,"COL":7,"PHX":4,"JAX":8},"DEN":{"KC":2,"MEM":4,"DAL":4,"SLC":2,"DEN":0,"CHI":4,"MSP":4,"COL":5,"PHX":4,"JAX":6},"CHI":{"KC":2,"MEM":2,"DAL":4,"SLC":6,"DEN":4,"CHI":0,"MSP":2,"COL":1,"PHX":8,"JAX":4},"MSP":{"KC":2,"MEM":4,"DAL":4,"SLC":5,"DEN":4,"CHI":2,"MSP":0,"COL":3,"PHX":8,"JAX":6},"COL":{"KC":3,"MEM":2,"DAL":4,"SLC":7,"DEN":5,"CHI":1,"MSP":3,"COL":0,"PHX":8,"JAX":3},"PHX":{"KC":6,"MEM":6,"DAL":4,"SLC":4,"DEN":4,"CHI":8,"MSP":8,"COL":8,"PHX":0,"JAX":8},"JAX":{"KC":4,"MEM":2,"DAL":4,"SLC":8,"DEN":6,"CHI":4,"MSP":6,"COL":3,"PHX":8,"JAX":0}}, N = { KC: 'Kansas City', MEM: 'Memphis', DAL: 'Dallas', SLC: 'Salt Lake City', DEN: 'Denver', CHI: 'Chicago', MSP: 'Minneapolis', COL: 'Columbus', PHX: 'Phoenix', JAX: 'Jacksonville' };
+  const T = { V: ['Dry van', '#2f5d3a'], R: ['Reefer', '#1c6b88'] };
+  const A = [['Greeting cards', 'V', 'KC', 'MEM', 2, 7, 2], ['Office chairs', 'V', 'DAL', 'SLC', 6, 16, 3], ['Parcels', 'V', 'MEM', 'SLC', 6, 15, 4], ['Barbecue meat', 'R', 'KC', 'CHI', 2, 8, 3]];
+  const B = [['Parcels', 'V', 'MEM', 'COL', 2, 7, 3], ['Camping gear', 'V', 'DEN', 'PHX', 4, 12, 2], ['Popcorn', 'V', 'CHI', 'JAX', 4, 11, 2], ['Cereal', 'V', 'MSP', 'KC', 2, 7, 3]];
+  const $ = i => document.getElementById(i), day = 4, cap = 4;
+  let first;
+  const s = n => n === 1 ? '' : 's';
+  function show(row, at, pick) {
+    $('lds').innerHTML = '';
+    row.forEach(l => {
+      const [n, t, a, b, bl, pay, due] = l, e = D[at][a], bt = document.createElement('button');
+      bt.className = 'ld'; bt.type = 'button'; bt.style.setProperty('--t', T[t][1]);
+      const lock = t === 'R';
+      bt.innerHTML = `<span class="h"><span>${T[t][0]} load</span><b>$${pay}</b></span><span class="b"><strong>${n}</strong><span>${N[a]} to ${N[b]}</span><span>${bl} blocks · due in ${due} days</span><span class="e${e ? '' : ' z'}">${lock ? 'Needs a Reefer Trailer' : e ? `${e} empty block${s(e)} to get there` : 'Right here. No empty blocks.'}</span></span>`;
+      if (lock) bt.disabled = true; else bt.onclick = () => pick(l);
+      $('lds').append(bt);
+    });
+  }
+  function start() {
+    first = null; $('again').hidden = true;
+    $('step').textContent = 'Step 1: book your first load';
+    $('say').textContent = 'Pick a card. Watch the empty blocks.';
+    show(A, 'KC', l => {
+      first = l; const e = D.KC[l[2]];
+      $('step').textContent = `Step 2: you booked ${l[0].toLowerCase()} for ${N[l[3]]}. Book your next load now.`;
+      $('say').textContent = `Getting there and back takes ${e + l[4]} blocks. Now pick the load you’ll grab after ${N[l[3]]}.`;
+      show(B, l[3], finish);
+    });
+  }
+  function finish(l2) {
+    const l1 = first, e1 = D.KC[l1[2]], e2 = D[l1[3]][l2[2]], t1 = e1 + l1[4], tot = t1 + e2 + l2[4];
+    const late = (bl, due) => Math.max(0, day + Math.ceil(bl / cap) - 1 - (day + due));
+    const p1 = Math.max(0, l1[5] - 3 * late(t1, l1[6])), p2 = Math.max(0, l2[5] - 3 * late(tot, l2[6])), lt = late(t1, l1[6]) + late(tot, l2[6]);
+    const days = Math.ceil(tot / cap), net = p1 + p2 - tot, empty = e1 + e2;
+    $('step').textContent = `Your run: ${l1[0].toLowerCase()} to ${N[l1[3]]}, then ${l2[0].toLowerCase()} to ${N[l2[3]]}`;
+    $('lds').innerHTML = `<div class="tot" style="grid-column:1/-1"><div><b>${empty}</b>empty block${s(empty)}</div><div><b>${days}</b>day${s(days)} on the road</div><div><b>$${net}</b>after $${tot} of fuel${lt ? `, and $${3 * lt} late` : ''}</div><div><b>$${(net / days).toFixed(net % days ? 1 : 0)}</b>a day</div></div>`;
+    $('say').textContent = empty === 0 && days === 1 ? 'No empty blocks, and done in a day. That’s how pros run.' : lt ? 'A load came in late, and that cost you. Short runs that start where the last one ends beat big paydays.' : net / days >= 4 ? 'Solid run, but those empty blocks still burned fuel. Look for a load that starts where your last one ends.' : 'Those empty blocks ate your profit. Look for a load that starts where your last one ends.';
+    $('again').hidden = false; $('again').focus();
+  }
+  $('again').onclick = start; start();
+}
+</script>''','dh/og.jpg')
 page('print-guide.html','How to print a board game | Cut &amp; Deal','How to print, cut and build a print-at-home board game: paper, printer settings, cards, board and tokens.',f'''
 <section class="mat"><div class="w sec"><h1>How to print a board game</h1><p style="font-size:20px;margin:18px 0 0">You need a color printer, something to cut with, and an evening. Here’s how to get clean cards and a flat board.</p></div></section>
 <section class="sec"><div class="w g"><div class="t"><h2>Get your supplies</h2><ul><li><b>Cardstock:</b> 65 to 110 lb cover, US Letter. Check your printer’s limit first.</li><li><b>Plain paper:</b> fine for the rulebook and mats.</li><li><b>A paper trimmer:</b> faster and straighter than scissors.</li><li><b>Optional:</b> card sleeves (2.5 by 3.5 inches), foam board and a glue stick.</li></ul></div><div>{I('net','Landing Net tackle card')}{I('finder','Fish Finder tackle card')}</div></div></section>
