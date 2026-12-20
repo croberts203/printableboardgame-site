@@ -4,6 +4,9 @@ const $ = s => document.querySelector(s), KEY = 'cutdeal.v1';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const COLORS = ['#e5484d', '#3f9ad6', '#ffc72c', '#ffffff'], ORD = ['1st', '2nd', '3rd', '4th'];
 const { FISH, WATERS, TIDES, HOURS, SPOTS, CONDITIONS, TACKLE, BONUS } = LC;
+// Game shelf. Same categories as CATS in tools/build.py.
+const CATS = ['Push your luck', 'Resource management', 'Party games', 'Puzzle games'], KIND = 'Push your luck';
+let cat = 'All games';
 const SITE = 'https://printableboardgame.com/last-cast.html';
 
 // S is everything we keep. g is the tournament in progress, season is every finished one.
@@ -27,11 +30,13 @@ const lbs = n => `${n} lb`;
 const V = {
   home() {
     const g = S.g;
+    const show = cat === 'All games' || cat === KIND;
     return `<h1>Game night</h1>
-<section class="card game"><img src="img/cover.webp" alt="Last Cast box art: an angler at sunrise with a redfish chasing a shrimp" width="900" height="900"><div class="in"><div><h2>Last Cast</h2><p class="soft">Score keeper, race bonuses, rules and season standings.</p></div>
+<div class="cats" role="group" aria-label="Game categories">${['All games', ...CATS].map(c => `<button data-a="cat" data-v="${c}" aria-pressed="${c === cat}">${c}</button>`).join('')}</div>
+${show ? `<section class="card game"><img src="img/cover.webp" alt="Last Cast box art: an angler at sunrise with a redfish chasing a shrimp" width="900" height="900"><div class="in"><div><h2>Last Cast</h2><p class="soft">Score keeper, race bonuses, rules and season standings.</p></div>
 ${g ? `<button class="btn wide" data-a="go" data-v="play">${g.done ? 'See the weigh-in' : `Resume at ${HOURS[g.hour]}`}</button><button class="btn two wide" data-a="askNew">New tournament</button>` : `<button class="btn wide" data-a="go" data-v="setup">New tournament</button>`}
-<p class="small soft">You need the printed game to play. <a href="${SITE}" target="_blank" rel="noopener">See Last Cast</a></p></div></section>
-<section class="soon"><h3>More games are coming</h3><p class="on">New Cut &amp; Deal games will show up here.</p></section>`;
+<p class="small soft">You need the printed game to play. <a href="${SITE}" target="_blank" rel="noopener">See Last Cast</a></p></div></section>` : ''}
+<section class="soon"><h3>${show ? 'More games are coming' : 'Nothing here yet'}</h3><p class="on">${show ? 'New Cut &amp; Deal games will show up here.' : 'We haven’t released a game of this kind yet.'}</p></section>`;
   },
   setup() {
     return `<h1>New tournament</h1>
@@ -176,6 +181,7 @@ function endHour() {
 const clampAdd = (f, d) => { f.add = Math.max(-FISH[f.k].lb, Math.min(30, f.add + d)); };
 const A = {
   go: v => go(v), close,
+  cat(v) { cat = v; draw(); [...document.querySelectorAll('.cats button')].find(b => b.dataset.v === v).focus({ preventScroll: true }); },
   addSeat() { S.names.push(''); save(); draw(); $('#name' + (S.names.length - 1)).focus(); },
   dropSeat(v) { S.names.splice(+v, 1); S.lead = Math.min(S.lead, S.names.length - 1); save(); draw(); },
   randLead() { S.lead = Math.floor(Math.random() * S.names.length); save(); draw(); toast(`${S.names[S.lead].trim() || `Captain ${S.lead + 1}`} leads`); },
