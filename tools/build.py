@@ -3,7 +3,7 @@ OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOM='https://printableboardgame.com/'
 V=lambda f:f+'?v='+hashlib.md5(open(OUT+'/'+f,'rb').read()).hexdigest()[:8]
 # Category tabs on the games list. A game's kind must be one of these. Keep app/app.js CATS the same.
-CATS=['Push your luck','Resource management','Party games','Puzzle games']
+CATS=['Kids games','Push your luck','Resource management','Party games','Puzzle games']
 GAMES=[dict(id='lastCast',page='last-cast.html',name='Last Cast',kind='Push your luck',players='2 to 4 players',ages='Ages 10 and up',time='About 60 minutes',img='cover',alt='Last Cast box art: an angler at sunrise with a big redfish chasing a shrimp below',blurb='A one-day fishing tournament. Pick your bait in secret, run your boat and keep casting until you dare to stop.'),
        dict(id='deadhead',page='deadhead.html',name='Deadhead',kind='Resource management',players='2 to 4 players',ages='Ages 10 and up',time='About 60 minutes',img='dh/cover',alt='Deadhead box art: a red semi truck on a wet highway at sunset',blurb='Haul freight across the country for 12 days. Line up your next load before you drop this one, because every empty mile costs you.')]
 mark='<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="5" width="18" height="25" rx="3" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3.600 2.400" transform="rotate(-9 13 17.500)"/><rect x="13" y="6" width="18" height="25" rx="3" fill="#ffc72c" stroke="#0f463c" stroke-width="1.500" transform="rotate(9 22 18.500)"/><path d="M22 12.500l4.200 6-4.200 6-4.200-6z" fill="#0f463c" transform="rotate(9 22 18.500)"/></svg>'

@@ -5,7 +5,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const COLORS = ['#e5484d', '#3f9ad6', '#ffc72c', '#ffffff'], ORD = ['1st', '2nd', '3rd', '4th'];
 const { FISH, WATERS, TIDES, HOURS, SPOTS, CONDITIONS, TACKLE, BONUS } = LC;
 // Game shelf. Same categories as CATS in tools/build.py.
-const CATS = ['Push your luck', 'Resource management', 'Party games', 'Puzzle games'], KIND = 'Push your luck';
+const CATS = ['Kids games', 'Push your luck', 'Resource management', 'Party games', 'Puzzle games'], KIND = 'Push your luck';
 let cat = 'All games';
 const SITE = 'https://printableboardgame.com/last-cast.html';
 
