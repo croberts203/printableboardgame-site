@@ -3,9 +3,19 @@ OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOM='https://printableboardgame.com/'
 V=lambda f:f+'?v='+hashlib.md5(open(OUT+'/'+f,'rb').read()).hexdigest()[:8]
 # Category tabs on the games list. A game's kind must be one of these. Keep app/app.js CATS the same.
-CATS=['Kids games','Push your luck','Resource management','Party games','Puzzle games']
+CATS=['Kids games','Push your luck','Resource management','Party games','Puzzle games','Card games','Deduction','Co-op']
 GAMES=[dict(id='lastCast',page='last-cast.html',name='Last Cast',kind='Push your luck',players='2 to 4 players',ages='Ages 10 and up',time='About 60 minutes',img='cover',alt='Last Cast box art: an angler at sunrise with a big redfish chasing a shrimp below',blurb='A one-day fishing tournament. Pick your bait in secret, run your boat and keep casting until you dare to stop.'),
        dict(id='deadhead',page='deadhead.html',name='Deadhead',kind='Resource management',players='2 to 4 players',ages='Ages 10 and up',time='About 60 minutes',img='dh/cover',alt='Deadhead box art: a red semi truck on a wet highway at sunset',blurb='Haul freight across the country for 12 days. Line up your next load before you drop this one, because every empty mile costs you.')]
+# Adult games designed and through the stringent tests, waiting for rules approval, art and files.
+# (name, kind, blurb, players, ages, time, art key, color). Same rules as SOON below.
+SOON_ADULT=[
+ ('Dragonsworn','Card games','A trick-taking card game. Swear in secret how many tricks your rider will win, then win exactly that many. Dragonfire beats everything.','3 to 5 players','Ages 10 and up','30 minutes','dragon','#f4c7b8'),
+ ('Hawker Row','Card games','Pass hands of street-food cards and build the best 3 by 3 food stall. Matching rows, lanterns and regulars all score.','2 to 5 players','Ages 10 and up','25 minutes','bowl','#ffe2a0'),
+ ('Blurry Photo','Push your luck','Flip evidence into your cryptid case file. Stop before a second hoax gets your whole night debunked.','2 to 6 players','Ages 10 and up','20 minutes','camera','#cfe6d4'),
+ ('Liftoff Ledger','Puzzle games','Mission Control calls out payload weights and everyone writes them on their rocket. Keep the numbers climbing for big scores.','1 to 6 players','Ages 8 and up','15 minutes','rocket','#cfe0f5'),
+ ('Off the Scale','Party games','A secret number sits on a scale like Overrated to Underrated. Give one clue and see if your team can read your mind.','3 to 10 players','Ages 12 and up','20 to 30 minutes','dial','#f7d6e6'),
+ ('The Sealed File','Deduction','One suspect, one place and one motive are sealed in the file. Ask sharp questions, read the private answers, and name the truth first.','3 to 6 players','Ages 12 and up','25 minutes','folder','#e3dccb'),
+ ('Ember Watch','Co-op','Work together to keep the last ember alive for 10 nights. You may say only one word about your cards, so play just enough.','1 to 5 players','Ages 10 and up','25 minutes','flame','#ffd9b0')]
 # Kids games designed and tested, waiting for art and files. They show on the shelf as "Coming soon"
 # with a drawn tile, no page and no buy button. Move a game into GAMES once its files and store page are approved.
 SOON=[
@@ -87,6 +97,12 @@ A=dict(
  cone=f'<path d="M42 48l17 40 17-40z" fill="#e9b56b" {K}/><circle cx="59" cy="38" r="20" fill="#f7a8c8" {K}/><circle cx="59" cy="16" r="6" fill="#e5484d" {K}/>',
  shell=f'<path d="M59 84L24 44c10-22 60-22 70 0z" fill="#ffd2b0" {K}/><path d="M59 84L40 30M59 84V24M59 84l19-54M59 84L28 40M59 84l31-44" {K} fill="none"/>',
  carrot=f'<path d="M36 40l50 0-25 46z" fill="#f28a2e" {K} transform="rotate(-20 61 60)"/><path d="M60 30c-6-10-4-18 2-22M66 30c2-12 10-18 18-18M56 32c-10-4-18-2-22 4" stroke="#2e9e5b" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ dragon=f'<path d="M20 74L38 26l62-8-10 32c-8-6-15-3-17 6-8-8-17-4-19 7-9-8-20-4-34 11z" fill="#e5484d" {K}/><path d="M38 26l12 41M38 26l35 30M38 26l52 24" fill="none" {K}/><circle cx="38" cy="26" r="5" fill="#16251f"/>',
+ bowl=f'<path d="M22 50h76c-2 22-18 36-38 36S24 72 22 50z" fill="#fff" {K}/><path d="M40 50c2-14 8-20 12-20M56 50c0-16 6-24 12-26M72 50c2-10 6-14 10-14" fill="none" {K}/><path d="M84 14L60 46M94 20L64 48" {K}/><path d="M26 58h68" stroke="#e5484d" stroke-width="5"/>',
+ camera=f'<rect x="20" y="32" width="78" height="50" rx="8" fill="#5b6b73" {K}/><path d="M42 32l6-10h22l6 10" fill="#5b6b73" {K}/><circle cx="59" cy="57" r="16" fill="#cfe6d4" {K}/><circle cx="59" cy="57" r="7" fill="#16251f"/><path d="M82 40h8" {K}/>',
+ dial=f'<path d="M18 74a41 41 0 0 1 82 0z" fill="#fff" {K}/><path d="M18 74a41 41 0 0 1 20-35l21 35z" fill="#f7a8c8" {K}/><path d="M59 74L84 42" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/><circle cx="59" cy="74" r="6" fill="#16251f"/>',
+ folder=f'<path d="M18 30h30l8 8h44v46H18z" fill="#e9b56b" {K}/><path d="M18 46h82v38H18z" fill="#f5d39a" {K}/><circle cx="59" cy="65" r="12" fill="#c8323a" {K}/><circle cx="59" cy="65" r="6" fill="none" stroke="#ffd2b0" stroke-width="3"/>',
+ flame=f'<path d="M59 14c4 18 26 26 24 48-2 16-12 24-24 24s-24-8-24-24c0-12 8-18 12-26 2 8 6 10 10 10-6-12 0-24 2-32z" fill="#f28a2e" {K}/><path d="M59 54c4 8 12 12 10 20-1 6-5 10-10 10s-10-4-10-10c0-6 6-10 10-20z" fill="#ffc72c" {K}/>',
  ship=f'<path d="M22 64h74c-4 15-13 22-22 22H42c-10 0-17-8-20-22z" fill="#9a5b34" {K}/><path d="M58 64V14" {K}/><path d="M62 18c22 6 29 20 27 38H62z" fill="#fff" {K}/><path d="M54 26c-16 6-22 16-22 30h22z" fill="#e5484d" {K}/>')
 meeple=lambda x,y,c,k=1,ro=0: f'<g transform="translate({x} {y}) rotate({ro}) scale({k})"><path d="M4 8h60l6 8H10z" transform="translate(-4 66)" fill="#000" opacity=".22"/><path d="M33 0a13 13 0 0 1 12 18c10 3 22 8 22 14 0 5-9 6-17 6 3 10 9 19 13 28 2 4-1 7-5 7H42c-3 0-4-2-5-5l-4-9-4 9c-1 3-2 5-5 5H8c-4 0-7-3-5-7 4-9 10-18 13-28-8 0-17-1-17-6 0-6 12-11 22-14A13 13 0 0 1 33 0z" fill="{c}" {K}/></g>'
 die=lambda x,y,ro,c,p: f'<g transform="translate({x} {y}) rotate({ro})"><rect x="5" y="7" width="62" height="62" rx="12" fill="#000" opacity=".22"/><rect width="62" height="62" rx="12" fill="{c}" {K}/>'+''.join(f'<circle cx="{a}" cy="{b}" r="5.500" fill="#16251f"/>' for a,b in p)+'</g>'
@@ -98,6 +114,8 @@ def soon_art(art,col):
     return (f'<svg viewBox="0 0 500 400" role="img" aria-label="Coming soon" preserveAspectRatio="xMidYMid slice"><rect width="500" height="400" fill="{col}"/>'
       +'<g transform="translate(250 230) scale(1.35) translate(-250 -230)">'+card(150,150,'#fff',A[art],-12)+card(258,125,col,A[art],9)+'</g>'
       +'<g transform="rotate(-6 250 56)"><rect x="128" y="26" width="244" height="56" rx="12" fill="#0f463c"/><text x="250" y="64" text-anchor="middle" textLength="200" lengthAdjust="spacingAndGlyphs" font-family="Lilita One,Figtree,sans-serif" font-size="28" fill="#ffc72c">COMING SOON</text></g></svg>')
+assert all(k in CATS for n,k,*_ in SOON_ADULT)
+tiles+=''.join(f"""<article data-kind="{k}" class="later"><div class="sa">{soon_art(a,c)}</div><div><p class="kind">{k} · Coming soon</p><h3>{n}</h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li></ul></div></article>""" for n,k,b,p,ag,t,a,c in SOON_ADULT)
 tiles+=''.join(f"""<article data-kind="Kids games" class="later"><div class="sa">{soon_art(a,c)}</div><div><p class="kind">Kids games · Coming soon</p><h3>{n}</h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li></ul></div></article>""" for n,b,p,ag,t,a,c in SOON)
 tabs=''.join(f'<button type="button" aria-pressed="{"true" if c=="All games" else "false"}">{c}</button>' for c in ['All games']+CATS)
 TABJS='''<script>
