@@ -19,11 +19,11 @@ SOON_ADULT=[
 # Kids games designed and tested, waiting for art and files. They show on the shelf as "Coming soon"
 # with a drawn tile, no page and no buy button. Move a game into GAMES once its files and store page are approved.
 SOON=[
- ('Bone Rumble','Dig up dinosaur bones, but stop before the rockslide.','2 to 4 players','Ages 5 and up','15 minutes','bone','#e9cfae'),
+ ('Bone Rumble','Dig up dinosaur bones, but stop before the rockslide.','2 to 3 players','Ages 5 and up','15 minutes','bone','#e9cfae'),
  ('Meteor Match','Match the color or the dinosaur and be first to empty your hand.','2 to 4 players','Ages 4 and up','10 to 15 minutes','star','#c9d3f2'),
  ('Siren Squad','A team game: drive the fire truck, ambulance, police car and tow truck to fix trouble around town.','1 to 4 players','Ages 5 and up','15 to 20 minutes','siren','#ffd2cc'),
  ('Rocket Pups','Race your puppy’s rocket to the Moon, dodging meteors along the way.','2 to 4 players','Ages 5 and up','15 minutes','rocket','#bfe3ee'),
- ('Alien Pet Roundup','Ask your friends for alien pets and fly whole families home. Best with 3 or 4.','2 to 4 players','Ages 5 and up','10 to 15 minutes','star','#cdbdf0'),
+ ('Alien Pet Roundup','Ask your friends for alien pets and fly whole families home.','3 to 4 players','Ages 5 and up','10 to 15 minutes','star','#cdbdf0'),
  ('Unicorn Cupcake Shop','Fill your unicorn bakery tray with cupcakes and match the frostings.','2 to 4 players','Ages 4 and up','10 minutes','castle','#f7c6dd'),
  ('Capybara Bath Time','A memory game: find the matching critters soaking in the hot springs.','2 to 4 players','Ages 4 and up','10 to 15 minutes','heart','#ffe2a0'),
  ('Mud Pit Rally','Monster trucks race over ramps and around mud pits.','2 to 4 players','Ages 4 and up','10 minutes','crane','#e9cfae'),
@@ -32,11 +32,11 @@ SOON=[
  ('Doubloon Showdown','Pirates bid in secret for treasure. Ties sink, and watch out for the Kraken!','2 to 4 players','Ages 5 and up','10 minutes','ship','#bfe3ee'),
  ('Fox at the Gate','A team memory game: walk the farm animals home before the fox sneaks in.','1 to 4 players','Ages 3 and up','10 minutes','heart','#caecc8'),
  ('Puppy Playground','Send your puppies to the best play spots and win the treats.','2 to 4 players','Ages 4 and up','10 minutes','bone','#ffe2a0'),
- ('Rainbow Railway','Fill your train with cars 1 to 6 and line up matching colors.','2 to 4 players','Ages 4 and up','10 minutes','train','#ffd2cc'),
+ ('Rainbow Railway','Fill your train with cars 1 to 6 and line up matching colors.','2 to 3 players','Ages 4 and up','10 minutes','train','#ffd2cc'),
  ('Kitty Crayon Party','Flip crayon cards and color your own kitten before the party.','2 to 4 players','Ages 4 and up','15 minutes','heart','#f7c6dd'),
  ('Hard Hat Crew','Collect four matching diggers, dump trucks or cranes to finish the job.','2 to 4 players','Ages 5 and up','15 minutes','crane','#ffc72c'),
  ('Ice Cream Orders','Scoop flavors from the counter and serve your customers’ orders.','2 to 4 players','Ages 4 and up','15 minutes','cone','#f7c6dd'),
- ('Seashell Sort','Help the mermaid line up her shells from small to big.','2 to 4 players','Ages 5 and up','10 minutes','shell','#bfe3ee'),
+ ('Seashell Sort','Help the mermaid line up her shells from small to big.','2 to 3 players','Ages 5 and up','10 minutes','shell','#bfe3ee'),
  ('Beep Boop Boogie','A team game: remember the robot dance as it grows one move at a time.','1 to 4 players','Ages 4 and up','10 minutes','saw','#d3dde1'),
  ('Fishing Hole Penguins','Pick an ice hole in secret. Share a hole, and the penguin furthest behind gets the fish.','2 to 4 players','Ages 4 and up','10 minutes','fish','#e6f2fa'),
  ('Warm Carrot, Cold Carrot','One bunny hides the carrot. Find it with warm and cold clues.','2 to 4 players','Ages 4 and up','15 minutes','carrot','#caecc8')]
