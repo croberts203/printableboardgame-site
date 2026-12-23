@@ -15,10 +15,13 @@ SOON_ADULT=[
  ('Liftoff Ledger','Puzzle games','Mission Control calls out payload weights and everyone writes them on their rocket. Keep the numbers climbing for big scores.','1 to 6 players','Ages 8 and up','15 minutes','rocket','#cfe0f5'),
  ('Off the Scale','Party games','A secret number sits on a scale like Overrated to Underrated. Give one clue and see if your team can read your mind.','3 to 10 players','Ages 12 and up','20 to 30 minutes','dial','#f7d6e6'),
  ('The Sealed File','Deduction','One suspect, one place and one motive are sealed in the file. Ask sharp questions, read the private answers, and name the truth first.','3 to 6 players','Ages 12 and up','25 minutes','folder','#e3dccb'),
+ ('Trail Log','Puzzle games','Everyone uses the same roll of five dice. Write it in one park badge on your trail map and fill whole parks for bonus points.','2 to 6 players','Ages 8 and up','20 minutes','star','#caecc8'),
+ ('Sled Dog Derby','Push your luck','Play cards to move five sled-dog teams and bet in secret on who wins. Every bet is revealed together at the end of the round.','2 to 5 players','Ages 10 and up','25 minutes','bone','#cce3fd'),
  ('Ember Watch','Co-op','Work together to keep the last ember alive for 10 nights. You may say only one word about your cards, so play just enough.','1 to 5 players','Ages 10 and up','25 minutes','flame','#ffd9b0')]
 # Kids games designed and tested, waiting for art and files. They show on the shelf as "Coming soon"
 # with a drawn tile, no page and no buy button. Move a game into GAMES once its files and store page are approved.
 SOON=[
+ ('Paws Home','A team game: three lost pets roll their dice to cross rivers, cliffs and bears and get home before the days run out.','1 to 3 players','Ages 6 and up','20 minutes','bone','#ffe2a0'),
  ('Bone Rumble','Dig up dinosaur bones, but stop before the rockslide.','2 to 3 players','Ages 5 and up','15 minutes','bone','#e9cfae'),
  ('Meteor Match','Match the color or the dinosaur and be first to empty your hand.','2 to 4 players','Ages 4 and up','10 to 15 minutes','star','#c9d3f2'),
  ('Siren Squad','A team game: drive the fire truck, ambulance, police car and tow truck to fix trouble around town.','1 to 4 players','Ages 5 and up','15 to 20 minutes','siren','#ffd2cc'),
