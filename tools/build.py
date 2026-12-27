@@ -115,13 +115,20 @@ grid=''.join(card(28+c*138,26+rw*184,col,A[a]) for rw,c,col,a in [(0,0,'#bfe3ee'
 ART=f'<svg viewBox="0 -24 640 584" role="img" aria-label="A printed sheet of game cards being cut out, with meeples and dice beside it"><g transform="translate(52 26) rotate(-5)"><path d="M8 12h446v199H301v203H8z" fill="#000" opacity=".25"/><path d="M0 0h446v199H293v203H0z" fill="#fff"/><path d="M0 18h446M0 199h293M0 384h293M18 0v402M155 0v402M293 0v199M428 0v199" stroke="#9db3aa" stroke-width="2" stroke-dasharray="8 6"/>{grid}</g><g transform="translate(410 262) rotate(11)"><rect x="5" y="8" width="120" height="166" rx="9" fill="#000" opacity=".25"/>{card(0,0,"#a8dccb",A["ship"])}</g><g transform="translate(356 452) rotate(-38)"><path d="M0 0l120-17c8-1 10 8 3 10L34 13zM0 6l118 33c8 2 13-6 6-10L34-4z" fill="#dfe6e8" {K}/><circle cx="34" cy="5" r="5" fill="#16251f"/><circle cx="-20" cy="-16" r="19" fill="none" stroke="#ffc72c" stroke-width="10"/><circle cx="-18" cy="27" r="19" fill="none" stroke="#ffc72c" stroke-width="10"/><path d="M-4-8l12 8M-4 19L8 5" stroke="#ffc72c" stroke-width="10" stroke-linecap="round"/></g>{meeple(58,452,"#e5484d",1.1,-6)}{meeple(142,470,"#ffc72c",.95,8)}{meeple(560,196,"#3f9ad6",.95,10)}{die(522,470,14,"#fff",[(16,16),(46,16),(31,31),(16,46),(46,46)])}{die(230,486,-12,"#fff",[(16,16),(46,46)])}</svg>'
 tiles=''.join(f"""<article data-kind="{g['kind']}"><a href="{g['page']}" tabindex="-1" aria-hidden="true"><img src="img/{g['img']}.webp" alt="" width="1000" height="1000"></a><div><p class="kind">{g['kind']}</p><h3><a href="{g['page']}">{g['name']}</a></h3><p>{g['blurb']}</p><ul class="facts"><li>{g['players']}</li><li>{g['ages']}</li><li>{g['time']}</li></ul><a class="btn" href="{g['page']}">See the game</a></div></article>""" for g in GAMES)
 assert all(g['kind'] in CATS for g in GAMES)
+PRICE={  # recommended launch prices (Dec 27 market check)
+ 'Home on Wheels':10,
+ 'Dragonsworn':8,'Hawker Row':8,'The Sealed File':8,'Sled Dog Derby':8,'Ember Watch':8,
+ 'Blurry Photo':6,'Liftoff Ledger':6,'Off the Scale':6,'Basket Bust':6,'Trail Log':6,
+ 'Paws Home':5,'Siren Squad':5,'Bone Rumble':5,'Doubloon Showdown':5,'Hard Hat Crew':5,'Fox at the Gate':5,
+}
+def pr(n): return f"<li>${PRICE.get(n,4)}</li>"
 def soon_art(art,col):
     return (f'<svg viewBox="0 0 500 400" role="img" aria-label="Coming soon" preserveAspectRatio="xMidYMid slice"><rect width="500" height="400" fill="{col}"/>'
       +'<g transform="translate(250 230) scale(1.35) translate(-250 -230)">'+card(150,150,'#fff',A[art],-12)+card(258,125,col,A[art],9)+'</g>'
       +'<g transform="rotate(-6 250 56)"><rect x="128" y="26" width="244" height="56" rx="12" fill="#0f463c"/><text x="250" y="64" text-anchor="middle" textLength="200" lengthAdjust="spacingAndGlyphs" font-family="Lilita One,Figtree,sans-serif" font-size="28" fill="#ffc72c">COMING SOON</text></g></svg>')
 assert all(k in CATS for n,k,*_ in SOON_ADULT)
-tiles+=''.join(f"""<article data-kind="{k}" class="later"><div class="sa">{soon_art(a,c)}</div><div><p class="kind">{k} · Coming soon</p><h3>{n}</h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li></ul></div></article>""" for n,k,b,p,ag,t,a,c in SOON_ADULT)
-tiles+=''.join(f"""<article data-kind="Kids games" class="later"><div class="sa">{soon_art(a,c)}</div><div><p class="kind">Kids games · Coming soon</p><h3>{n}</h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li></ul></div></article>""" for n,b,p,ag,t,a,c in SOON)
+tiles+=''.join(f"""<article data-kind="{k}" class="later"><div class="sa">{soon_art(a,c)}</div><div><p class="kind">{k} · Coming soon</p><h3>{n}</h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,k,b,p,ag,t,a,c in SOON_ADULT)
+tiles+=''.join(f"""<article data-kind="Kids games" class="later"><div class="sa">{soon_art(a,c)}</div><div><p class="kind">Kids games · Coming soon</p><h3>{n}</h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,b,p,ag,t,a,c in SOON)
 tabs=''.join(f'<button type="button" aria-pressed="{"true" if c=="All games" else "false"}">{c}</button>' for c in ['All games']+CATS)
 TABJS='''<script>
 {
