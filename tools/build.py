@@ -15,6 +15,7 @@ SOON_ADULT=[
  ('Liftoff Ledger','Puzzle games','Mission Control calls out payload weights and everyone writes them on their rocket. Keep the numbers climbing for big scores.','1 to 6 players','Ages 8 and up','15 minutes','rocket','#cfe0f5'),
  ('Off the Scale','Party games','A secret number sits on a scale like Overrated to Underrated. Give one clue and see if your team can read your mind.','3 to 10 players','Ages 12 and up','20 to 30 minutes','dial','#f7d6e6'),
  ('The Sealed File','Deduction','One suspect, one place and one motive are sealed in the file. Ask sharp questions, read the private answers, and name the truth first.','3 to 6 players','Ages 12 and up','25 minutes','folder','#e3dccb'),
+ ('Close Call','Party games','A date-night game for two. One of you secretly rates a question from 1 to 10, the other guesses. Get close together to reach Soulmates.','2 players','Ages 16 and up','20 minutes','heart','#fbd6e5'),
  ('Home on Wheels','Resource management','Fit out a solar camper van, chase the weather and race to landmarks. A secret Postcard gives each player a different plan.','2 to 4 players','Ages 12 and up','45 minutes','cone','#f9dca4'),
  ('Basket Bust','Push your luck','Roll the fruit dice, keep one kind and roll again, but a third worm spoils the basket. Stop in time to fill orders.','2 to 5 players','Ages 8 and up','20 minutes','bug','#fbd6e5'),
  ('Trail Log','Puzzle games','Everyone uses the same roll of five dice. Write it in one park badge on your trail map and fill whole parks for bonus points.','2 to 6 players','Ages 8 and up','20 minutes','star','#caecc8'),
@@ -116,7 +117,7 @@ ART=f'<svg viewBox="0 -24 640 584" role="img" aria-label="A printed sheet of gam
 tiles=''.join(f"""<article data-kind="{g['kind']}"><a href="{g['page']}" tabindex="-1" aria-hidden="true"><img src="img/{g['img']}.webp" alt="" width="1000" height="1000"></a><div><p class="kind">{g['kind']}</p><h3><a href="{g['page']}">{g['name']}</a></h3><p>{g['blurb']}</p><ul class="facts"><li>{g['players']}</li><li>{g['ages']}</li><li>{g['time']}</li><li data-price="{g['id']}">$12</li></ul><a class="btn" href="{g['page']}">See the game</a></div></article>""" for g in GAMES)
 assert all(g['kind'] in CATS for g in GAMES)
 PRICE={  # recommended launch prices (Dec 27 market check)
- 'Home on Wheels':10,
+ 'Home on Wheels':10, 'Close Call':6,
  'Dragonsworn':8,'Hawker Row':8,'The Sealed File':8,'Sled Dog Derby':8,'Ember Watch':8,
  'Blurry Photo':6,'Liftoff Ledger':6,'Off the Scale':6,'Basket Bust':6,'Trail Log':6,
  'Paws Home':5,'Siren Squad':5,'Bone Rumble':5,'Doubloon Showdown':5,'Hard Hat Crew':5,'Fox at the Gate':5,
