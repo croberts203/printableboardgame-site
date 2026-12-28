@@ -84,7 +84,7 @@ ${r.map(x => `<section class="card cap"><div class="top">${dot(x.color)}<div><h2
   },
   paper() {
     return `<h1>Paper and card stock</h1><p class="on">Every game prints on ordinary cardstock. Perforated card sheets save you the cutting.</p>
-${PAPER.map(s => `<section class="card"><span class="tag">${s.status === 'now' ? 'Works now' : 'Files coming'}</span><h2 style="margin-top:6px">${esc(s.name)}</h2><p class="small soft">${esc(s.layout)} · cards ${esc(s.size)}</p><p>${esc(s.note)}</p>${s.links.map(([w, u]) => `<a class="btn two wide" style="margin-top:8px" href="${u}" target="_blank" rel="noopener">Buy at ${esc(w)}</a>`).join('')}</section>`).join('')}
+${PAPER.map(s => `<section class="card"><span class="tag">${s.status === 'now' ? 'Works now' : 'Files coming'}</span><h2 style="margin-top:6px">${esc(s.name)}</h2><p class="small soft">${esc(s.layout)} · poker size, 2.5 x 3.5 in</p><p>${esc(s.note)}</p>${s.links.map(([w, u]) => `<a class="btn two wide" style="margin-top:8px" href="${u}" target="_blank" rel="noopener">Buy at ${esc(w)}</a>`).join('')}</section>`).join('')}
 <p class="small on">“Files coming” means game downloads will include a card file laid out for that sheet. Links go to the sellers’ own pages.</p>`;
   },
   season() {
