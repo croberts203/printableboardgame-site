@@ -2,6 +2,8 @@
 {
 const $ = s => document.querySelector(s), KEY = 'cutdeal.v1';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+// App-store builds open Amazon without the ID: Amazon only credits apps it has approved.
+const STORE_APP = (()=>{const n=!!window.ReactNativeWebView;try{if(/^(android-app:\/\/(org\.flytyingrecipes|com\.grainandkerf)\.|app-info:)/.test(document.referrer))sessionStorage.setItem('store_app','1');return n||sessionStorage.getItem('store_app')==='1'}catch(e){return n}})(), shopLink = u => STORE_APP ? u.replace(/[?&]tag=cdrstudios-20/, '') : u;
 const COLORS = ['#e5484d', '#3f9ad6', '#ffc72c', '#ffffff'], ORD = ['1st', '2nd', '3rd', '4th'];
 const { FISH, WATERS, TIDES, HOURS, SPOTS, CONDITIONS, TACKLE, BONUS } = LC;
 // Game shelf. Same categories as CATS in tools/build.py.
@@ -84,8 +86,8 @@ ${r.map(x => `<section class="card cap"><div class="top">${dot(x.color)}<div><h2
   },
   paper() {
     return `<h1>Paper and card stock</h1><p class="on">Every game prints on ordinary cardstock. Perforated card sheets save you the cutting.</p>
-${PAPER.map(s => `<section class="card"><span class="tag">${s.status === 'now' ? 'Works now' : 'Files coming'}</span><h2 style="margin-top:6px">${esc(s.name)}</h2><p class="small soft">${esc(s.layout)} · poker size, 2.5 x 3.5 in</p><p>${esc(s.note)}</p>${s.links.map(([w, u]) => `<a class="btn two wide" style="margin-top:8px" href="${u}" target="_blank" rel="noopener">Buy at ${esc(w)}</a>`).join('')}</section>`).join('')}
-<p class="small on">“Files coming” means game downloads will include a card file laid out for that sheet. Links go to the sellers’ own pages.</p>`;
+${PAPER.map(s => `<section class="card"><span class="tag">${s.status === 'now' ? 'Works now' : 'Files coming'}</span><h2 style="margin-top:6px">${esc(s.name)}</h2><p class="small soft">${esc(s.layout)} · poker size, 2.5 x 3.5 in</p><p>${esc(s.note)}</p>${s.links.map(([w, u]) => `<a class="btn two wide" style="margin-top:8px" href="${shopLink(u)}" target="_blank" rel="noopener${/amazon/.test(u) ? ' sponsored nofollow' : ''}">Buy at ${esc(w)}</a>`).join('')}</section>`).join('')}
+<p class="small on">“Files coming” means game downloads will include a card file laid out for that sheet. Links go to the sellers’ own pages. Amazon links are paid links.</p>`;
   },
   season() {
     const T = {}; let big = null;
