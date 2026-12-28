@@ -15,6 +15,10 @@ SOON_ADULT=[
  ('Liftoff Ledger','Puzzle games','Mission Control calls out payload weights and everyone writes them on their rocket. Keep the numbers climbing for big scores.','1 to 6 players','Ages 8 and up','15 minutes','rocket','#cfe0f5'),
  ('Off the Scale','Party games','A secret number sits on a scale like Overrated to Underrated. Give one clue and see if your team can read your mind.','3 to 10 players','Ages 12 and up','20 to 30 minutes','dial','#f7d6e6'),
  ('The Sealed File','Deduction','One suspect, one place and one motive are sealed in the file. Ask sharp questions, read the private answers, and name the truth first.','3 to 6 players','Ages 12 and up','25 minutes','folder','#e3dccb'),
+ ('Party Crate','Party games','Eight quick party games in one printable pack: drawing relays, bluffing, fake facts, speed pitches and more. One print, a whole night of fun.','4 to 12 players','Ages 14 and up','10 to 60 minutes','star','#f9dca4'),
+ ('Wild Web','Card games','Build a meadow, pond and forest food web. Every animal needs food below it, and full chains score big.','2 to 4 players','Ages 8 and up','25 minutes','bug','#caecc8'),
+ ('Seed Secrets','Deduction','Everyone hides a 4-flower code. Bees and butterflies tell you how close your guess is. Crack 3 codes in the fewest guesses to win.','2 to 5 players','Ages 7 and up','20 minutes','heart','#e4deff'),
+ ('Shower Party Pack','Party games','Printable baby and bridal shower games: bingo, guess the photo, word scramble, he said she said, the price is right and more.','4 to 30 players','All ages','Plays all party','heart','#fbd6e5'),
  ('Close Call','Party games','A date-night game for two. One of you secretly rates a question from 1 to 10, the other guesses. Get close together to reach Soulmates.','2 players','Ages 16 and up','20 minutes','heart','#fbd6e5'),
  ('Home on Wheels','Resource management','Fit out a solar camper van, chase the weather and race to landmarks. A secret Postcard gives each player a different plan.','2 to 4 players','Ages 12 and up','45 minutes','cone','#f9dca4'),
  ('Basket Bust','Push your luck','Roll the fruit dice, keep one kind and roll again, but a third worm spoils the basket. Stop in time to fill orders.','2 to 5 players','Ages 8 and up','20 minutes','bug','#fbd6e5'),
@@ -24,6 +28,7 @@ SOON_ADULT=[
 # Kids games designed and tested, waiting for art and files. They show on the shelf as "Coming soon"
 # with a drawn tile, no page and no buy button. Move a game into GAMES once its files and store page are approved.
 SOON=[
+ ('My Name Adventure','A personalized game: the path spells your child\'s name. Move the fox and the bunny to collect every letter before the moon rises.','1 to 4 players','Ages 3 and up','15 minutes','star','#cce3fd'),
  ('Paws Home','A team game: three lost pets roll their dice to cross rivers, cliffs and bears and get home before the days run out.','1 to 3 players','Ages 6 and up','20 minutes','bone','#ffe2a0'),
  ('Bone Rumble','Dig up dinosaur bones, but stop before the rockslide.','2 to 3 players','Ages 5 and up','15 minutes','bone','#e9cfae'),
  ('Meteor Match','Match the color or the dinosaur and be first to empty your hand.','2 to 4 players','Ages 4 and up','10 to 15 minutes','star','#c9d3f2'),
@@ -117,7 +122,7 @@ ART=f'<svg viewBox="0 -24 640 584" role="img" aria-label="A printed sheet of gam
 tiles=''.join(f"""<article data-kind="{g['kind']}"><a href="{g['page']}" tabindex="-1" aria-hidden="true"><img src="img/{g['img']}.webp" alt="" width="1000" height="1000"></a><div><p class="kind">{g['kind']}</p><h3><a href="{g['page']}">{g['name']}</a></h3><p>{g['blurb']}</p><ul class="facts"><li>{g['players']}</li><li>{g['ages']}</li><li>{g['time']}</li><li data-price="{g['id']}">$12</li></ul><a class="btn" href="{g['page']}">See the game</a></div></article>""" for g in GAMES)
 assert all(g['kind'] in CATS for g in GAMES)
 PRICE={  # recommended launch prices (Dec 27 market check)
- 'Home on Wheels':10, 'Close Call':6,
+ 'Home on Wheels':10, 'Close Call':6, 'Party Crate':20, 'Wild Web':8, 'Seed Secrets':6, 'Shower Party Pack':12, 'My Name Adventure':9,
  'Dragonsworn':8,'Hawker Row':8,'The Sealed File':8,'Sled Dog Derby':8,'Ember Watch':8,
  'Blurry Photo':6,'Liftoff Ledger':6,'Off the Scale':6,'Basket Bust':6,'Trail Log':6,
  'Paws Home':5,'Siren Squad':5,'Bone Rumble':5,'Doubloon Showdown':5,'Hard Hat Crew':5,'Fox at the Gate':5,
