@@ -123,13 +123,20 @@ PRICE={  # recommended launch prices (Dec 27 market check)
  'Paws Home':5,'Siren Squad':5,'Bone Rumble':5,'Doubloon Showdown':5,'Hard Hat Crew':5,'Fox at the Gate':5,
 }
 def pr(n): return f"<li>${PRICE.get(n,4)}</li>"
+import os,re
+def slug(n): return re.sub(r'[^a-z0-9]+','-',n.lower().replace("'",'')).strip('-')
+def cover(n,art,col):
+    f=f'img/covers/{slug(n)}.jpg'
+    if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),f)):
+        return f'<img src="{f}" alt="{n} cover art" loading="lazy" width="800" height="450"><span class="ribbon">Coming soon</span>'
+    return soon_art(art,col)
 def soon_art(art,col):
     return (f'<svg viewBox="0 0 500 400" role="img" aria-label="Coming soon" preserveAspectRatio="xMidYMid slice"><rect width="500" height="400" fill="{col}"/>'
       +'<g transform="translate(250 230) scale(1.35) translate(-250 -230)">'+card(150,150,'#fff',A[art],-12)+card(258,125,col,A[art],9)+'</g>'
       +'<g transform="rotate(-6 250 56)"><rect x="128" y="26" width="244" height="56" rx="12" fill="#0f463c"/><text x="250" y="64" text-anchor="middle" textLength="200" lengthAdjust="spacingAndGlyphs" font-family="Lilita One,Figtree,sans-serif" font-size="28" fill="#ffc72c">COMING SOON</text></g></svg>')
 assert all(k in CATS for n,k,*_ in SOON_ADULT)
-tiles+=''.join(f"""<article data-kind="{k}" class="later"><div class="sa">{soon_art(a,c)}</div><div><p class="kind">{k} · Coming soon</p><h3>{n}</h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,k,b,p,ag,t,a,c in SOON_ADULT)
-tiles+=''.join(f"""<article data-kind="Kids games" class="later"><div class="sa">{soon_art(a,c)}</div><div><p class="kind">Kids games · Coming soon</p><h3>{n}</h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,b,p,ag,t,a,c in SOON)
+tiles+=''.join(f"""<article data-kind="{k}" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">{k} · Coming soon</p><h3>{n}</h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,k,b,p,ag,t,a,c in SOON_ADULT)
+tiles+=''.join(f"""<article data-kind="Kids games" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">Kids games · Coming soon</p><h3>{n}</h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,b,p,ag,t,a,c in SOON)
 tabs=''.join(f'<button type="button" aria-pressed="{"true" if c=="All games" else "false"}">{c}</button>' for c in ['All games']+CATS)
 TABJS='''<script>
 {
@@ -152,7 +159,7 @@ page('index.html','Cut &amp; Deal: printable board games','Original board games 
 <section class="sec mat"><div class="w why"><h2>What every game comes with</h2><ul><li><b>Clear rules</b> with a worked example turn</li><li><b>Everything on paper:</b> cards, board, mats and tokens</li><li><b>Two ways to print cards:</b> fronts only, or fronts and backs</li><li><b>A personal license</b> to reprint for your own table</li></ul></div></section>""",'index.html','Home page and catalog of a shop for original print-at-home board games. Visitors browse the games and learn how printing and cutting works. Green cutting-mat look with an illustrated sheet of game cards, meeples and dice.',"""
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,5vw,64px)}.hero{overflow:hidden}.hero p{font-size:20px;max-width:42ch;margin:18px 0 26px}.art svg{display:block;width:100%;height:auto}
 .in{margin:12px 0 28px;font-size:19px}.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px}.shelf article{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(15,70,60,.2)}.shelf article img{width:100%;aspect-ratio:1/.8;object-fit:cover;object-position:50% 0}.shelf article>div{padding:22px 24px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}.shelf h3{font-size:32px}.shelf h3 a{color:var(--ink);text-decoration:none}.shelf h3 a:hover{text-decoration:underline}.shelf p{margin:0}.kind{font-weight:700;color:var(--mat)}.shelf .facts{font-size:16px;gap:4px 20px}.shelf .btn{margin-top:auto}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.tabs button{min-height:46px;padding:8px 18px;border-radius:10px;border:2px solid var(--mat);background:#fff;color:var(--mat);font:700 17px Figtree,sans-serif;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--mat);color:#fff}.shelf article[hidden]{display:none}.shelf .later>.sa{padding:0;flex:none}.shelf .sa svg{display:block;width:100%;aspect-ratio:1/.8;height:auto}.shelf .later h3{font-size:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.tabs button{min-height:46px;padding:8px 18px;border-radius:10px;border:2px solid var(--mat);background:#fff;color:var(--mat);font:700 17px Figtree,sans-serif;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--mat);color:#fff}.shelf article[hidden]{display:none}.shelf .later>.sa{padding:0;flex:none}.shelf .sa svg{display:block;width:100%;aspect-ratio:1/.8;height:auto}.shelf .later>.sa{position:relative;display:block}.shelf .sa img{display:block;width:100%;aspect-ratio:1/.8;height:auto;object-fit:cover}.shelf .sa .ribbon{position:absolute;inset:12px auto auto 12px;width:auto;height:auto;line-height:1.3;display:inline-block;background:#0f463c;color:#ffc72c;font:400 18px 'Lilita One',Figtree,sans-serif;padding:4px 12px;border-radius:8px;transform:rotate(-4deg)}.shelf .later h3{font-size:28px}
 .soon{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:40px 28px;background:var(--pale);min-height:260px}.soon h3{font-size:26px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}.steps>div{background:#fff;padding:26px 24px 14px}.steps h3{font-size:28px;margin-bottom:8px;color:var(--mat)}
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px clamp(24px,5vw,70px);align-items:start}.why ul{margin:0;padding:0;list-style:none}.why li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:19px}.why li:last-child{border:0}
