@@ -76,7 +76,7 @@ def page(f,title,desc,body,cur,search,style='',script='',img='og.jpg'):
 <main>
 {body}
 </main>
-<footer><div class="w"><div><p class="logo">Cut &amp; Deal</p><p style="margin-top:10px">Board games you print at home</p></div><p class="row"><a href="index.html#games">All games</a><a href="print-guide.html">How to print</a><a href="terms.html">Terms and refunds</a></p></div></footer>
+<footer><div class="w"><div><p class="logo">Cut &amp; Deal</p><p style="margin-top:10px">Board games you print at home</p></div><p class="row"><a href="index.html#games">All games</a><a href="print-guide.html">How to print</a><a href="terms.html">Terms and refunds</a></p></div><p data-amazon-disclosure style="margin:14px auto 0;padding:0 16px;text-align:center;font-size:14px">As an Amazon Associate I earn from qualifying purchases.</p></footer>
 <script src="{V('site.js')}"></script>
 {script}
 </body>
