@@ -82,6 +82,11 @@ ${LC.results(g).needFuel.length ? `<section class="card"><h3>It’s tied</h3><p 
 ${r.map(x => `<section class="card cap"><div class="top">${dot(x.color)}<div><h2>${esc(x.name)}</h2><span class="soft">${ORD[x.place - 1]} place</span></div><p class="lb">${x.total} <small>lb</small></p></div>${x.fish.length ? well(x.fish, x.five) : ''}<p class="small soft">${lbs(x.fishLb)} of fish${x.bonus ? ` plus ${x.bonusLb} lb for the ${BONUS[x.bonus].n.toLowerCase()}` : ''}.${x.lost ? ` Missed the Marina and threw back a ${FISH[x.lost.k].n.toLowerCase()}.` : ''}</p></section>`).join('')}
 <button class="btn wide" data-a="rematch">Play again with the same captains</button><button class="btn two wide" data-a="go" data-v="season">See the season standings</button>`;
   },
+  paper() {
+    return `<h1>Paper and card stock</h1><p class="on">Every game prints on ordinary cardstock. Perforated card sheets save you the cutting.</p>
+${PAPER.map(s => `<section class="card"><span class="tag">${s.status === 'now' ? 'Works now' : 'Files coming'}</span><h2 style="margin-top:6px">${esc(s.name)}</h2><p class="small soft">${esc(s.layout)} · cards ${esc(s.size)}</p><p>${esc(s.note)}</p>${s.links.map(([w, u]) => `<a class="btn two wide" style="margin-top:8px" href="${u}" target="_blank" rel="noopener">Buy at ${esc(w)}</a>`).join('')}</section>`).join('')}
+<p class="small on">“Files coming” means game downloads will include a card file laid out for that sheet. Links go to the sellers’ own pages.</p>`;
+  },
   season() {
     const T = {}; let big = null;
     for (const e of S.season) for (const x of e.r) {
@@ -246,7 +251,7 @@ function draw() {
   if (S.screen === 'play' && !S.g) S.screen = 'home';
   $('#main').innerHTML = V[S.screen]();
   const tab = { home: 'home', setup: 'home', play: 'play' }[S.screen] || S.screen;
-  $('#nav').innerHTML = [['home', 'Games'], ...(S.g ? [['play', 'Score']] : []), ['rules', 'Rules'], ['season', 'Season']].map(([v, t]) => `<button data-a="go" data-v="${v}" ${v === tab ? 'aria-current="page"' : ''}>${t}</button>`).join('');
+  $('#nav').innerHTML = [['home', 'Games'], ...(S.g ? [['play', 'Score']] : []), ['rules', 'Rules'], ['paper', 'Paper'], ['season', 'Season']].map(([v, t]) => `<button data-a="go" data-v="${v}" ${v === tab ? 'aria-current="page"' : ''}>${t}</button>`).join('');
   $('#undo').hidden = !(S.screen === 'play' && S.g?.past?.length);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b.dataset.v, b.dataset.x); });

@@ -53,7 +53,7 @@ SOON=[
  ('Warm Carrot, Cold Carrot','One bunny hides the carrot. Find it with warm and cold clues.','2 to 4 players','Ages 4 and up','15 minutes','carrot','#caecc8')]
 mark='<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="5" width="18" height="25" rx="3" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3.600 2.400" transform="rotate(-9 13 17.500)"/><rect x="13" y="6" width="18" height="25" rx="3" fill="#ffc72c" stroke="#0f463c" stroke-width="1.500" transform="rotate(9 22 18.500)"/><path d="M22 12.500l4.200 6-4.200 6-4.200-6z" fill="#0f463c" transform="rotate(9 22 18.500)"/></svg>'
 def page(f,title,desc,body,cur,search,style='',script='',img='og.jpg'):
-    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h,t in (('index.html','Games'),('rules.html','Rules help'),('print-guide.html','How to print'),('terms.html','Terms')))
+    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h,t in (('index.html','Games'),('rules.html','Rules help'),('paper.html','Paper'),('print-guide.html','How to print'),('terms.html','Terms')))
     html=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -304,7 +304,7 @@ page('terms.html','Terms and refunds | Cut &amp; Deal','License, refund and priv
 open(OUT+'/404.html','w').write(open(OUT+'/terms.html').read().split('<main>')[0].replace('Terms and refunds | Cut &amp; Deal</title>','Page not found</title>').replace('href="site.css','href="/site.css').replace('<head>','<head><base href="/">')+'<main><section class="mat"><div class="w sec"><h1>That page isn’t here</h1><p style="margin:18px 0 26px">It may have moved. Start from the games page.</p><a class="btn" href="/">See the games</a></div></section></main></body></html>')
 open(OUT+'/CNAME','w').write('printableboardgame.com\n');open(OUT+'/.nojekyll','w').write('')
 open(OUT+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {DOM}sitemap.xml\n')
-open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{DOM}{p}</loc></url>' for p in ['']+[g['page'] for g in GAMES]+['rules.html','print-guide.html','terms.html'])+'</urlset>\n')
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{DOM}{p}</loc></url>' for p in ['']+[g['page'] for g in GAMES]+['rules.html','paper.html','print-guide.html','terms.html'])+'</urlset>\n')
 
 import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_rules.py')).read())
