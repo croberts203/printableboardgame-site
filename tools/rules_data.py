@@ -71,3 +71,21 @@ EXTRA.update({
   ('Guess the photo','Guests bring a childhood photo or the host collects them. Number them on the display card and guests match numbers to names.'),
   ('Ties and prizes','Every scored game has a tiebreak printed on its sheet, usually the closest guess on a bonus question, so each game has one prize winner.')],
 })
+
+# Added by the nightly new-game run, Dec 29 2026 (both passed the 20,000-game tests).
+EXTRA.update({
+ 'Bushel Split':[
+  ('What is in the box','35 fruit cards: 5 cherries, 6 plums, 7 pears, 8 apples and 9 lemons, plus a scoring card. Poker-size cards on four US Letter sheets.'),
+  ('A round','The splitter deals 4 fruit cards face up and 1 face down, then splits all 5 into two baskets. Each basket needs at least one card, and nobody looks at the face-down card. The other player takes either basket and the splitter gets the rest. Then turn the hidden card over. Swap jobs every round and play 6 rounds; 5 cards stay unseen in the deck.'),
+  ('Scoring','For each fruit, whoever has more of it scores: cherries 7, plums 5, pears 4, apples 3, lemons 2. If you have the same number of a fruit, nobody scores it. The higher total wins.'),
+  ('Ties','More cherries wins, then more plums, pears, apples and lemons. Still tied: the player who split the last round wins.'),
+  ('First game','A player in their first game draws one card from the deck before round 1 and keeps it.')],
+ 'Mudpaw Dam':[
+  ('What is in the box','24 log cards, a dam and flood board, and a level card. You also need 4 ordinary six-sided dice.'),
+  ('The logs','Small logs take 2 dice and add 1 to the dam: a pair, two dice adding to 9 or more, two dice adding to 5 or less, two dice adding to exactly 7, two odd dice, two even dice. Big logs take 3 dice and add 2: three in a row (like 3, 4, 5), three of a kind, three dice adding to 14 or more.'),
+  ('Your turn','Roll the 4 dice. You may reroll any of them, up to two times. Then use your dice to build logs from the river of 3 face-up cards. Each die builds only one log, and a log needs exactly its number of dice. Built logs go on the dam; refill the river to 3.'),
+  ('The flood','After every turn the flood rises 1. If you built nothing, it rises 1 more, and you may slide one river log under the deck and draw a new one.'),
+  ('Winning','Reach the dam target before the flood reaches its mark and the whole team wins. If the flood gets there first, the team loses together.'),
+  ('Levels','Trickle: dam 16, flood 13 (kids on their own). Creek: dam 18, flood 12 (a kid with a grown-up). River: dam 18, flood 11. Rapids: dam 20, flood 11 (grown-ups). Spring Flood: dam 20, flood 10 (grown-ups who like a real fight).'),
+  ('Talking it over','Talk about every roll as a team, but whoever rolled makes the final call.')],
+})
