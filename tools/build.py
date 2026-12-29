@@ -148,9 +148,12 @@ assert all(k in CATS for n,k,*_ in SOON_ADULT)
 # Chris, Dec 28 2026: no Coming soon games on the site. Games in the SOON lists stay hidden until their
 # files are built and they move into GAMES. Set True to show them again.
 SHOW_SOON=False
-if SHOW_SOON:
- tiles+=''.join(f"""<article data-kind="{k}" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">{k} · Coming soon</p><h3><a href="soon-{slug(n)}.html">{n}</a></h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,k,b,p,ag,t,a,c in SOON_ADULT)
- tiles+=''.join(f"""<article data-kind="Kids games" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">Kids games · Coming soon</p><h3><a href="soon-{slug(n)}.html">{n}</a></h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,b,p,ag,t,a,c in SOON)
+# Chris, Dec 29 2026: show these Coming soon games (each has a cover and its own page). Others stay hidden.
+SHOWN={'Bushel Split','Mudpaw Dam','Lily Pad Lineup','Teacup Street'}
+def shown(n): return SHOW_SOON or n in SHOWN
+if True:
+ tiles+=''.join(f"""<article data-kind="{k}" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">{k} · Coming soon</p><h3><a href="soon-{slug(n)}.html">{n}</a></h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,k,b,p,ag,t,a,c in SOON_ADULT if shown(n))
+ tiles+=''.join(f"""<article data-kind="Kids games" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">Kids games · Coming soon</p><h3><a href="soon-{slug(n)}.html">{n}</a></h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,b,p,ag,t,a,c in SOON if shown(n))
 tabs=''.join(f'<button type="button" aria-pressed="{"true" if c=="All games" else "false"}">{c}</button>' for c in ['All games']+CATS)
 TABJS='''<script>
 {
