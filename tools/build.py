@@ -131,6 +131,7 @@ PRICE={  # recommended launch prices (Dec 27 market check)
  'Blurry Photo':6,'Liftoff Ledger':6,'Off the Scale':6,'Basket Bust':6,'Trail Log':6,
  'Bushel Split':5,'Mudpaw Dam':5,'Lily Pad Lineup':5,'Teacup Street':5,
  'Paws Home':5,'Siren Squad':5,'Bone Rumble':5,'Doubloon Showdown':5,'Hard Hat Crew':5,'Fox at the Gate':5,
+ 'Meteor Match':4,'Rocket Pups':4,'Alien Pet Roundup':4,'Unicorn Cupcake Shop':4,'Capybara Bath Time':4,'Mud Pit Rally':4,'Shark Snack':4,'Bug Block Party':4,'Puppy Playground':4,'Rainbow Railway':4,'Kitty Crayon Party':4,'Ice Cream Orders':4,'Seashell Sort':4,'Beep Boop Boogie':4,'Fishing Hole Penguins':4,'Warm Carrot, Cold Carrot':4,
 }
 def pr(n): return f"<li>${PRICE.get(n,4)}</li>"
 import os,re
@@ -147,7 +148,7 @@ def soon_art(art,col):
 assert all(k in CATS for n,k,*_ in SOON_ADULT)
 # Chris, Dec 28 2026: no Coming soon games on the site. Games in the SOON lists stay hidden until their
 # files are built and they move into GAMES. Set True to show them again.
-SHOW_SOON=False
+SHOW_SOON=True  # Chris, Dec 29 2026: show every Coming soon game again.
 # Chris, Dec 29 2026: show these Coming soon games (each has a cover and its own page). Others stay hidden.
 SHOWN={'Bushel Split','Mudpaw Dam','Lily Pad Lineup','Teacup Street'}
 def shown(n): return SHOW_SOON or n in SHOWN
