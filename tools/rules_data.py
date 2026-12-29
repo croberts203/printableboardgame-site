@@ -50,3 +50,24 @@ EXTRA={
  'Sled Dog Derby':[('Bets','Bets are placed in secret and revealed together at the end of the round.')],
  'Home on Wheels':[('Postcards','Each player gets a secret Postcard with a personal goal.')],
 }
+
+EXTRA.update({
+ 'Party Crate':[
+  ('What is in the crate','Eight quick games in one print: Fib or Fact, Category Clash, Sketch Relay, Speed Pitch, Hot Seat, Mime Time, One-Word Wonders and Last Word Standing. Play one for ten minutes or run all eight as a party night.'),
+  ('Fib or Fact','The reader draws a card with a strange true fact and secretly decides to read it straight or swap in a fib of their own. Everyone else votes Fact or Fib. Each right vote scores 1; the reader scores 1 for every player fooled.'),
+  ('Category Clash','Flip a letter card and a list of six categories, then write an answer for each in 90 seconds. Only answers nobody else wrote score. Blank or repeated answers score nothing.'),
+  ('Sketch Relay','Write a phrase, pass it on. The next player draws it, the next writes what they think the drawing shows, and so on around the table. No points: the reveal is the fun.'),
+  ('Speed Pitch','Draw a problem card and two random item cards, then pitch an invention in 30 seconds. Everyone else gives a secret thumbs-up chip to their favorite pitch that is not their own.'),
+  ('Hot Seat','One player answers a question card about themselves in secret. Everyone else writes a guess. Each match scores 1 for the guesser and 1 for the player in the hot seat.'),
+  ('Mime Time','Act out the card with no words or sounds while your team guesses inside 60 seconds. Teams alternate; three skips per turn.'),
+  ('One-Word Wonders','Teams of two or more. One player gives one-word clues, one at a time, until their team says the secret word. Fewer clues scores more: 5 points for one clue down to 1 point for five.'),
+  ('Last Word Standing','Say a word that fits the category card before the sand timer runs out, with no repeats. Pause or repeat and you are out for the round. Last player in scores 3, second-to-last 1.'),
+  ('Winning and ties','Keep score on the score sheet across the night. Most points wins. Tied? Play one sudden-death round of Fib or Fact between the tied players; the first right answer wins.')],
+ 'Shower Party Pack':[
+  ('What is in the pack','Matching baby-shower and bridal-shower versions in two color themes: bingo, guess the photo, word scramble, he said she said, the price is right, advice and wishes cards, emoji riddles, and an answer key for the host.'),
+  ('Shower bingo','Guests fill their own blank card with gifts they expect, then mark them off as presents are opened. First full row calls Bingo. Thirty pre-filled cards are included too, each one different.'),
+  ('The price is right','The host writes in real prices for ten everyday items before the party, from their own receipts or a store website, so the prices are current. Closest guess without going over scores each item.'),
+  ('He said, she said (bridal)','The host asks the couple ahead of time; guests guess who said each line. Most right answers wins.'),
+  ('Guess the photo','Guests bring a childhood photo or the host collects them. Number them on the display card and guests match numbers to names.'),
+  ('Ties and prizes','Every scored game has a tiebreak printed on its sheet, usually the closest guess on a bonus question, so each game has one prize winner.')],
+})

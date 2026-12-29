@@ -140,8 +140,12 @@ def soon_art(art,col):
       +'<g transform="translate(250 230) scale(1.35) translate(-250 -230)">'+card(150,150,'#fff',A[art],-12)+card(258,125,col,A[art],9)+'</g>'
       +'<g transform="rotate(-6 250 56)"><rect x="128" y="26" width="244" height="56" rx="12" fill="#0f463c"/><text x="250" y="64" text-anchor="middle" textLength="200" lengthAdjust="spacingAndGlyphs" font-family="Lilita One,Figtree,sans-serif" font-size="28" fill="#ffc72c">COMING SOON</text></g></svg>')
 assert all(k in CATS for n,k,*_ in SOON_ADULT)
-tiles+=''.join(f"""<article data-kind="{k}" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">{k} · Coming soon</p><h3><a href="soon-{slug(n)}.html">{n}</a></h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,k,b,p,ag,t,a,c in SOON_ADULT)
-tiles+=''.join(f"""<article data-kind="Kids games" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">Kids games · Coming soon</p><h3><a href="soon-{slug(n)}.html">{n}</a></h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,b,p,ag,t,a,c in SOON)
+# Chris, Dec 28 2026: no Coming soon games on the site. Games in the SOON lists stay hidden until their
+# files are built and they move into GAMES. Set True to show them again.
+SHOW_SOON=False
+if SHOW_SOON:
+ tiles+=''.join(f"""<article data-kind="{k}" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">{k} · Coming soon</p><h3><a href="soon-{slug(n)}.html">{n}</a></h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,k,b,p,ag,t,a,c in SOON_ADULT)
+ tiles+=''.join(f"""<article data-kind="Kids games" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">Kids games · Coming soon</p><h3><a href="soon-{slug(n)}.html">{n}</a></h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,b,p,ag,t,a,c in SOON)
 tabs=''.join(f'<button type="button" aria-pressed="{"true" if c=="All games" else "false"}">{c}</button>' for c in ['All games']+CATS)
 TABJS='''<script>
 {
