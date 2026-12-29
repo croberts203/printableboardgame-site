@@ -26,7 +26,9 @@ SOON_ADULT=[
  ('Sled Dog Derby','Push your luck','Play cards to move five sled-dog teams and bet in secret on who wins. Every bet is revealed together at the end of the round.','2 to 5 players','Ages 10 and up','25 minutes','bone','#cce3fd'),
  ('Ember Watch','Co-op','Work together to keep the last ember alive for 10 nights. You may say only one word about your cards, so play just enough.','1 to 5 players','Ages 10 and up','25 minutes','flame','#ffd9b0'),
  ('Bushel Split','Card games','A game for two. One of you splits the fruit into two baskets, the other picks first. Win the most of each fruit, and watch the basket with the hidden card.','2 players','Ages 8 and up','15 minutes','bowl','#fbd6c8'),
- ('Mudpaw Dam','Co-op','A team dice game. Roll and reroll to match the log cards and build the beavers\' dam before the spring flood rises. Five levels, from kids alone to grown-ups only.','1 to 4 players','Ages 6 and up','20 minutes','saw','#cfe6d4')]
+ ('Mudpaw Dam','Co-op','A team dice game. Roll and reroll to match the log cards and build the beavers\' dam before the spring flood rises. Five levels, from kids alone to grown-ups only.','1 to 4 players','Ages 6 and up','20 minutes','saw','#cfe6d4'),
+ ('Lily Pad Lineup','Card games','Build a pond of nine cards. Swap in big numbers and line up three of the same pond critter for bonus points, but you only get eight turns.','2 to 4 players','Ages 8 and up','15 minutes','fish','#caecc8'),
+ ('Teacup Street','Puzzle games','Everyone rolls a die at once and draws a cottage, bakery, shop, park or lantern on one of their three little streets. Good neighbors score big.','2 to 5 players','Ages 8 and up','20 minutes','castle','#f9dca4')]
 # Kids games designed and tested, waiting for art and files. They show on the shelf as "Coming soon"
 # with a drawn tile, no page and no buy button. Move a game into GAMES once its files and store page are approved.
 SOON=[
@@ -127,7 +129,7 @@ PRICE={  # recommended launch prices (Dec 27 market check)
  'Home on Wheels':10, 'Close Call':6, 'Party Crate':20, 'Wild Web':8, 'Seed Secrets':6, 'Shower Party Pack':12, 'My Name Adventure':9,
  'Dragonsworn':8,'Hawker Row':8,'The Sealed File':8,'Sled Dog Derby':8,'Ember Watch':8,
  'Blurry Photo':6,'Liftoff Ledger':6,'Off the Scale':6,'Basket Bust':6,'Trail Log':6,
- 'Bushel Split':5,'Mudpaw Dam':5,
+ 'Bushel Split':5,'Mudpaw Dam':5,'Lily Pad Lineup':5,'Teacup Street':5,
  'Paws Home':5,'Siren Squad':5,'Bone Rumble':5,'Doubloon Showdown':5,'Hard Hat Crew':5,'Fox at the Gate':5,
 }
 def pr(n): return f"<li>${PRICE.get(n,4)}</li>"

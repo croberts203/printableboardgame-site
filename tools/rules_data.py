@@ -88,4 +88,16 @@ EXTRA.update({
   ('Winning','Reach the dam target before the flood reaches its mark and the whole team wins. If the flood gets there first, the team loses together.'),
   ('Levels','Trickle: dam 16, flood 13 (kids on their own). Creek: dam 18, flood 12 (a kid with a grown-up). River: dam 18, flood 11. Rapids: dam 20, flood 11 (grown-ups). Spring Flood: dam 20, flood 10 (grown-ups who like a real fight).'),
   ('Talking it over','Talk about every roll as a team, but whoever rolled makes the final call.')],
+ 'Lily Pad Lineup':[
+  ('What is in the box','56 cards: four pond critters (dragonflies, snails, beetles and fish) numbered 1 to 12, plus 8 frogs. Frogs are worth 0 but count as any critter. Poker-size cards on seven US Letter sheets.'),
+  ('Setting up','Deal each player 9 cards face down in a 3 by 3 pond, and turn 2 of them face up. Turn the top card of the deck face up to start the discard pile.'),
+  ('Your turn','Take the top discard or draw from the deck. Swap the card into your pond in place of any card, face up or face down; the card you replace goes face up on the discard pile. If you drew from the deck, you may instead discard it and turn up one of your face-down cards.'),
+  ('End and scoring','Everyone takes exactly 8 turns. Then turn up any face-down cards. Add up your card numbers, plus 10 for each row or column of three of the same critter.'),
+  ('Ties and first game','Ties go to the player with more matching rows and columns, then the highest single card, then whoever went later in turn order. A player in their first game starts with 8 points.')],
+ 'Teacup Street':[
+  ('What you need','A score sheet for each player, a pencil each and one ordinary six-sided die each.'),
+  ('A turn','Everyone rolls their own die at the same time and draws that building in the next empty lot of any one of their three streets, left to right. 1 Cottage, 2 Garden, 3 Bakery, 4 Shop, 5 Park, 6 Lantern. After 15 turns all lots are full and the game ends.'),
+  ('Scoring each street','Cottage: 1, plus 1 for each garden or park next to it. Garden: 1. Bakery: 1 for each cottage on its street, up to 3. Shop: 3 if it is the only shop on its street, otherwise 1. Park: 2. Lantern: 1, plus 1 for every two different other buildings on its street.'),
+  ('Festival streets','A street with five different buildings is a festival street. Whoever finishes the first one scores 4 (if several players finish on the same turn, they all do). Every later festival street scores 2.'),
+  ('Ties and first game','Ties go to more festival streets, then the best single street, then more cottages, then more parks, then a roll-off. A player in their first game starts with 2 points.')],
 })
