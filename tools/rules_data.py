@@ -101,3 +101,20 @@ EXTRA.update({
   ('Festival streets','A street with five different buildings is a festival street. Whoever finishes the first one scores 4 (if several players finish on the same turn, they all do). Every later festival street scores 2.'),
   ('Ties and first game','Ties go to more festival streets, then the best single street, then more cottages, then more parks, then a roll-off. A player in their first game starts with 2 points.')],
 })
+
+# Added by the nightly new-game run, Dec 30 2026 (both passed the 20,000-game tests).
+EXTRA.update({
+ 'Bow and Stern':[
+  ('What is in the box','16 river cards, a canoe mat with a water track, 3 lucky paddle tokens and a level card. Poker-size cards on US Letter sheets. You also need 6 ordinary dice, 3 for each paddler (two colors help).'),
+  ('A river card','Each card shows a Rock rule, a Bend rule and a Speed number. Rules are things like: same number, add to 7, both odd, both even, one apart, add to 9 or more, add to 5 or less, three or more apart, or the same or one apart. Some rocks are big rocks.'),
+  ('Each card, step by step','Flip the next river card. Both paddlers roll 3 dice and keep them hidden. Talk all you like before you roll, but after the roll never say or show your numbers. Starting with this card\u2019s lead paddler (swap every card), take turns placing one die at a time on one of your own three spots: Rock, Bend or Paddle. A placed die stays put.'),
+  ('Checking the card','Your two Rock dice must follow the Rock rule, or add 1 water (2 on a big rock). Your two Bend dice must follow the Bend rule, or add 1 water. Your two Paddle dice must add up to the Speed number or more, or add 1 water. A clean run, with all three made, bails out 1 water.'),
+  ('Lucky paddles','On your turn, before you place a die, you may spend a lucky paddle to reroll all the dice you have not placed yet. Each paddler can do this once per card.'),
+  ('Winning and losing','Finish the whole trip and you both win. If the water reaches the sink line on your level, you tip over and lose together.'),
+  ('Levels','Lazy River: 6 cards, sink at 9, 3 lucky paddles (kids on their own). Long Bend: 8 cards, sink at 10, 3 paddles (a kid with a grown-up). Rapids: 8 cards, sink at 8, 3 paddles. Whitewater: 8 cards, sink at 7, 2 paddles. Canyon Run: 10 cards, sink at 6, 2 paddles (for experts).')],
+ 'Spotty Garden':[
+  ('What is in the box','6 different garden cards, each with 16 ladybugs showing 1 to 6 spots, plus a sheet of leaf counters (coins or cereal work too). You need one ordinary die, or one for each player.'),
+  ('A round','Everyone rolls once (pass the die if you only have one). Count the dots and cover one ladybug on your card with that many spots. If they are all covered, you cover nothing this round.'),
+  ('Winning','Get four in a row across, down or corner to corner and shout Spotty! Finish the round first, so everyone has the same number of rolls.'),
+  ('Ties','If more than one player gets four in a row in the same round, whoever has covered more ladybugs wins. Still tied? Just those players keep playing rounds until only one of them makes another new row.')],
+})

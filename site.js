@@ -47,6 +47,8 @@ const STORE = {
   'beep-boop-boogie': { url: '', price: '$4' },  // Beep Boop Boogie
   'fishing-hole-penguins': { url: '', price: '$4' },  // Fishing Hole Penguins
   'warm-carrot-cold-carrot': { url: '', price: '$4' },  // Warm Carrot, Cold Carrot
+  'bow-and-stern': { url: '', price: '$6' },  // Bow and Stern
+  'spotty-garden': { url: '', price: '$4' },  // Spotty Garden
   email: 'chris@printableboardgame.com',
 };
 {
