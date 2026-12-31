@@ -14,6 +14,10 @@ Storefront for our print-at-home board games. Last Cast is the first game; more 
 2. Add its pictures to `img/` and its free rulebook to `files/`.
 3. Add a line for it in `STORE` in `site.js`. A buy button says "On sale soon" until its `url` is filled in.
 
+## Google
+- When a game's checkout link goes into `site.js`, run the build: its product tags (price, in stock) and its place in search appear by themselves.
+- Coming soon pages with no rules written up yet are kept out of Google (`inseo` in `tools/build_rules.py`) but still show on the shelf.
+
 ## Companion app (`app/`)
 - Lives at printableboardgame.com/app/. Free and optional: every game must play fully on paper. No purchases inside the app.
 - One app for all games. `app/lastcast.js` holds the Last Cast rules and scoring, `app/app.js` the screens. `tools/build.py` doesn't touch this folder.
