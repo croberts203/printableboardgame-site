@@ -1,7 +1,7 @@
 /* Store settings. Paste the checkout link between the quotes to open the store. */
 const STORE = {
   lastCast: { url: 'https://payhip.com/b/uY4LC', price: '$12' },
-  deadhead: { url: '', price: '$12' },
+  deadhead: { url: 'https://payhip.com/b/Z47h6', price: '$12' },
   // Add one line here for each new game.
   // Coming soon games: paste each game's Payhip link between the quotes once its files are ready.
   'dragonsworn': { url: '', price: '$8' },  // Dragonsworn
