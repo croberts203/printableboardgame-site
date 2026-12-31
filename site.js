@@ -2,6 +2,7 @@
 const STORE = {
   lastCast: { url: 'https://payhip.com/b/uY4LC', price: '$12' },
   deadhead: { url: 'https://payhip.com/b/Z47h6', price: '$12' },
+  'kids-bundle': { url: 'https://payhip.com/b/EwId7', price: '$18', label: 'Buy the bundle' },
   // Add one line here for each new game.
   // Coming soon games: paste each game's Payhip link between the quotes once its files are ready.
   'dragonsworn': { url: '', price: '$8' },  // Dragonsworn
@@ -55,7 +56,7 @@ const STORE = {
   for (const b of document.querySelectorAll('[data-buy]')) {
     const g = STORE[b.dataset.buy];
     if (!g) continue;
-    if (g.url) { b.href = g.url; b.textContent = `Buy the files, ${g.price}`; }
+    if (g.url) { b.href = g.url; b.textContent = `${g.label || 'Buy the files'}, ${g.price}`; }
     else { b.setAttribute('aria-disabled', 'true'); b.removeAttribute('href'); b.textContent = 'On sale soon'; }
   }
   for (const p of document.querySelectorAll('[data-price]')) p.textContent = STORE[p.dataset.price].price;

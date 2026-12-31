@@ -27,3 +27,7 @@ footer p{margin:0}details{border-bottom:1px solid #cbd9d3}summary{cursor:pointer
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 .logo span{display:block;line-height:1.05}.logo small{display:block;margin-top:4px;font:600 14px/1.2 Figtree,system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
+
+.pro{background:#fff6dc;padding-block:34px}.pro .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 40px}.pro h2{font-size:25px;margin-bottom:6px}.pro p{margin:0}
+.bun{background:var(--mat2);color:#fff;padding-block:36px}.bun .w{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}.bun img{border-radius:10px}.bun h2{margin-bottom:10px}
+@media(max-width:820px){.pro .w,.bun .w{grid-template-columns:1fr}.bun img{max-width:320px}}
