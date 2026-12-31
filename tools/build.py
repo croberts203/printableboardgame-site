@@ -149,10 +149,11 @@ PRICE={  # recommended launch prices (Dec 27 market check)
 def pr(n): return f"<li>${PRICE.get(n,4)}</li>"
 import os,re
 def slug(n): return re.sub(r'[^a-z0-9]+','-',n.lower().replace("'",'')).strip('-')
+def pagefor(n): return ('' if onsale(slug(n)) else 'soon-')+slug(n)+'.html'
 def cover(n,art,col):
     f=f'img/covers/{slug(n)}.jpg'
     if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),f)):
-        return f'<img src="{f}" alt="{n} cover art" loading="lazy" width="800" height="450"><span class="ribbon">Coming soon</span>'
+        return f'<img src="{f}" alt="{n} cover art" loading="lazy" width="800" height="450">'+('' if onsale(slug(n)) else '<span class="ribbon">Coming soon</span>')
     return soon_art(art,col)
 def soon_art(art,col):
     return (f'<svg viewBox="0 0 500 400" role="img" aria-label="Coming soon" preserveAspectRatio="xMidYMid slice"><rect width="500" height="400" fill="{col}"/>'
@@ -165,9 +166,12 @@ SHOW_SOON=True  # Chris, Dec 29 2026: show every Coming soon game again.
 # Chris, Dec 29 2026: show these Coming soon games (each has a cover and its own page). Others stay hidden.
 SHOWN={'Bushel Split','Mudpaw Dam','Lily Pad Lineup','Teacup Street'}
 def shown(n): return SHOW_SOON or n in SHOWN
-if True:
- tiles+=''.join(f"""<article data-kind="{k}" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">{k} · Coming soon</p><h3><a href="soon-{slug(n)}.html">{n}</a></h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,k,b,p,ag,t,a,c in SOON_ADULT if shown(n))
- tiles+=''.join(f"""<article data-kind="Kids games" class="later"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">Kids games · Coming soon</p><h3><a href="soon-{slug(n)}.html">{n}</a></h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul></div></article>""" for n,b,p,ag,t,a,c in SOON if shown(n))
+def shelf(n,k,b,p,ag,t,a,c):
+ s=onsale(slug(n));u=pagefor(n)
+ return f"""<article data-kind="{k}" class="later{' sale' if s else ''}"><div class="sa">{cover(n,a,c)}</div><div><p class="kind">{k}{'' if s else ' · Coming soon'}</p><h3><a href="{u}">{n}</a></h3><p>{b}</p><ul class="facts"><li>{p}</li><li>{ag}</li><li>{t}</li>{pr(n)}</ul>{f'<a class="btn" href="{u}">See the game</a>' if s else ''}</div></article>"""
+_all=[x for x in [tuple(x) for x in SOON_ADULT]+[(n,'Kids games',b,p,ag,t,a,c) for n,b,p,ag,t,a,c in SOON] if shown(x[0])]
+# Games on sale come first, then the ones still being made.
+tiles+=''.join(shelf(*x) for x in sorted(_all,key=lambda x:not onsale(slug(x[0]))))
 tabs=''.join(f'<button type="button" aria-pressed="{"true" if c=="All games" else "false"}">{c}</button>' for c in ['All games']+CATS)
 TABJS='''<script>
 {

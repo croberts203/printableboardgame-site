@@ -20,33 +20,33 @@ const STORE = {
   'trail-log': { url: '', price: '$6' },  // Trail Log
   'sled-dog-derby': { url: '', price: '$8' },  // Sled Dog Derby
   'ember-watch': { url: '', price: '$8' },  // Ember Watch
-  'bushel-split': { url: '', price: '$5' },  // Bushel Split
-  'mudpaw-dam': { url: '', price: '$5' },  // Mudpaw Dam
-  'lily-pad-lineup': { url: '', price: '$5' },  // Lily Pad Lineup
-  'teacup-street': { url: '', price: '$5' },  // Teacup Street
+  'bushel-split': { url: 'https://payhip.com/b/VSRUw', price: '$5' },  // Bushel Split
+  'mudpaw-dam': { url: 'https://payhip.com/b/5Gfjo', price: '$5' },  // Mudpaw Dam
+  'lily-pad-lineup': { url: 'https://payhip.com/b/MRIZQ', price: '$5' },  // Lily Pad Lineup
+  'teacup-street': { url: 'https://payhip.com/b/jn1te', price: '$5' },  // Teacup Street
   'my-name-adventure': { url: '', price: '$9' },  // My Name Adventure
   'paws-home': { url: '', price: '$5' },  // Paws Home
   'bone-rumble': { url: '', price: '$5' },  // Bone Rumble
-  'meteor-match': { url: '', price: '$4' },  // Meteor Match
+  'meteor-match': { url: 'https://payhip.com/b/Az7by', price: '$4' },  // Meteor Match
   'siren-squad': { url: '', price: '$5' },  // Siren Squad
   'rocket-pups': { url: '', price: '$4' },  // Rocket Pups
   'alien-pet-roundup': { url: '', price: '$4' },  // Alien Pet Roundup
   'unicorn-cupcake-shop': { url: '', price: '$4' },  // Unicorn Cupcake Shop
-  'capybara-bath-time': { url: '', price: '$4' },  // Capybara Bath Time
+  'capybara-bath-time': { url: 'https://payhip.com/b/Wfck2', price: '$4' },  // Capybara Bath Time
   'mud-pit-rally': { url: '', price: '$4' },  // Mud Pit Rally
-  'shark-snack': { url: '', price: '$4' },  // Shark Snack
+  'shark-snack': { url: 'https://payhip.com/b/U2Kpf', price: '$4' },  // Shark Snack
   'bug-block-party': { url: '', price: '$4' },  // Bug Block Party
   'doubloon-showdown': { url: '', price: '$5' },  // Doubloon Showdown
-  'fox-at-the-gate': { url: '', price: '$5' },  // Fox at the Gate
+  'fox-at-the-gate': { url: 'https://payhip.com/b/DHUI2', price: '$5' },  // Fox at the Gate
   'puppy-playground': { url: '', price: '$4' },  // Puppy Playground
   'rainbow-railway': { url: '', price: '$4' },  // Rainbow Railway
   'kitty-crayon-party': { url: '', price: '$4' },  // Kitty Crayon Party
   'hard-hat-crew': { url: '', price: '$5' },  // Hard Hat Crew
   'ice-cream-orders': { url: '', price: '$4' },  // Ice Cream Orders
   'seashell-sort': { url: '', price: '$4' },  // Seashell Sort
-  'beep-boop-boogie': { url: '', price: '$4' },  // Beep Boop Boogie
+  'beep-boop-boogie': { url: 'https://payhip.com/b/QfBGp', price: '$4' },  // Beep Boop Boogie
   'fishing-hole-penguins': { url: '', price: '$4' },  // Fishing Hole Penguins
-  'warm-carrot-cold-carrot': { url: '', price: '$4' },  // Warm Carrot, Cold Carrot
+  'warm-carrot-cold-carrot': { url: 'https://payhip.com/b/9ZOJP', price: '$4' },  // Warm Carrot, Cold Carrot
   'bow-and-stern': { url: '', price: '$6' },  // Bow and Stern
   'spotty-garden': { url: '', price: '$4' },  // Spotty Garden
   email: 'chris@printableboardgame.com',

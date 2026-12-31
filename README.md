@@ -32,3 +32,6 @@ Storefront for our print-at-home board games. Last Cast is the first game; more 
 ## Still to do
 - Turn on GitHub Pages: Settings > Pages > Branch `main`, folder `/ (root)`, then Enforce HTTPS.
 - Done: contact email is set in `site.js`. Last Cast checkout is live: https://payhip.com/b/uY4LC
+
+## Putting a game on sale
+Paste its Payhip link into `site.js` STORE, add its text to `tools/sale_data.py`, a picture of the pages to `img/print/<slug>.jpg`, then run `python3 tools/build.py`. The game gets a product page at `<slug>.html`, moves to the front of the shelf and of the app, and `soon-<slug>.html` forwards to it.

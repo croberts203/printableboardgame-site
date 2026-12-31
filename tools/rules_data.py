@@ -81,7 +81,7 @@ EXTRA.update({
   ('Ties','More cherries wins, then more plums, pears, apples and lemons. Still tied: the player who split the last round wins.'),
   ('First game','A player in their first game draws one card from the deck before round 1 and keeps it.')],
  'Mudpaw Dam':[
-  ('What is in the box','24 log cards, a dam and flood board, and a level card. You also need 4 ordinary six-sided dice.'),
+  ('What is in the box','24 log cards, a dam and flood board, and 3 level cards. You also need 4 ordinary six-sided dice.'),
   ('The logs','Small logs take 2 dice and add 1 to the dam: a pair, two dice adding to 9 or more, two dice adding to 5 or less, two dice adding to exactly 7, two odd dice, two even dice. Big logs take 3 dice and add 2: three in a row (like 3, 4, 5), three of a kind, three dice adding to 14 or more.'),
   ('Your turn','Roll the 4 dice. You may reroll any of them, up to two times. Then use your dice to build logs from the river of 3 face-up cards. Each die builds only one log, and a log needs exactly its number of dice. Built logs go on the dam; refill the river to 3.'),
   ('The flood','After every turn the flood rises 1. If you built nothing, it rises 1 more, and you may slide one river log under the deck and draw a new one.'),
