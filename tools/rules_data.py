@@ -232,3 +232,16 @@ EXTRA.update({
   ('Winning', 'After 8 rounds, the penguin furthest along the fish-count page wins. A tie is a shared win.'),
   ('An example', 'The holes show 2, 6 and 3. Noah and Grandpa both pick the 6. Noah is behind, so he catches the 6 fish. Mia is alone at the 3 and catches 3.')],
 })
+
+# Approved by Chris Dec 23 2026 (rules doc "adult games, batch 3").
+EXTRA.update({
+ 'Trail Log': [
+  ('What is in the box', 'A one-page ranger journal. Print one for each player. You also need 5 ordinary dice. There are no cards to cut.'),
+  ('A turn', 'The Ranger rolls 5 dice for the whole table and may reroll any of them once, out in the open. Everyone then writes that same roll into one empty badge in their own journal. The Ranger role passes to the left each turn. After 12 turns every badge is full.'),
+  ('Wildflower badges', 'There are six, one for each number from 1 to 6. Each scores the total of the dice showing its number.'),
+  ('The other six badges', 'Twin Lakes is two pairs for 12. Campsite is a full house for 20. River Run is 4 in a row for 25. Old Faithful is five of a kind for 40. Summit scores the total of all five dice if they add up to 20 or more. Animal Tracks needs three of a kind and scores the total of all five dice.'),
+  ('When a roll fits nothing', 'You still have to fill a badge. Pick one and score 0 in it.'),
+  ('Park bonuses', 'Each row of 3 badges is a park. Score in all three for 8 more points. If your Wildflowers total 50 or more, add 25.'),
+  ('Your first game', 'Rookie Ranger: in your first game only, start with 28 points with 2 players, 22 with 3, 16 with 4, 14 with 5 or 12 with 6.'),
+  ('An example', 'The dice show 3, 4, 5, 6 and 6. Ana writes them in River Run for 25. Ben already filled River Run, so he uses Summit. The dice total 24, and he scores 24.')],
+})
