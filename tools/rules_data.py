@@ -118,3 +118,117 @@ EXTRA.update({
   ('Winning','Get four in a row across, down or corner to corner and shout Spotty! Finish the round first, so everyone has the same number of rolls.'),
   ('Ties','If more than one player gets four in a row in the same round, whoever has covered more ladybugs wins. Still tied? Just those players keep playing rounds until only one of them makes another new row.')],
 })
+
+# Approved rules, summarized for the website (Dec 31, 2026). Source: the Cut & Deal rules docs and the Dec 21 balance audit.
+EXTRA.update({
+ 'Dragonsworn': [
+  ('What is in the box', '52 cards in four suits numbered 1 to 13: Dragonfire, Storm, Stone and Shadow. Each suit has its own color and shape. There is also a score page and a dealer token.'),
+  ('A round', 'Play 8 rounds (7 with five players). Deal 1 card each in round 1, 2 in round 2, and so on. Everyone picks an oath in secret, the exact number of tricks they will win, and all show it at once on their fingers.'),
+  ('Playing tricks', 'Follow the suit that was led if you can. The highest card of that suit wins, unless someone plays Dragonfire. Then the highest Dragonfire card wins. The winner leads the next trick.'),
+  ('Scoring', 'Score 1 point for each trick you win, plus 10 if you won exactly your oath. The highest total after the last round wins, and ties share the win.'),
+  ('Your first game', 'Apprentice Oath: in your first game only, missing your oath by exactly 1 still earns 2 bonus points.')],
+ 'Hawker Row': [
+  ('What is in the box', '45 food cards in five kinds (noodles, dumplings, skewers, tea and sweets) worth 1 to 3, plus 9 lanterns, 10 regulars and a score sheet.'),
+  ('A round', 'Deal 9 cards to each player. Everyone picks one card at the same time, places it in an empty space of their own 3 by 3 stall, and passes the rest. Pass left in round 1 and right in round 2.'),
+  ('Scoring a stall', 'Food scores its value. A row or column of three foods scores 10 if they are all the same kind, or 5 if all three are different. A lantern scores 2 for each food touching its sides. A regular scores 2 for each food they love in their row and column.'),
+  ('Winning', 'Score your stall, clear it and play a second round. The higher total wins. Ties are shared.'),
+  ('Your first game', 'Rookie Stall: keep your picks in a pile and arrange all nine at the end of the round. You also start with a few points.')],
+ 'Blurry Photo': [
+  ('What is in the box', '60 evidence cards in five kinds (footprints, photos, hair samples, audio and plaster casts) worth 1 to 6, and 10 hoax cards.'),
+  ('A round', 'Going around the table, flip the top card into your case file, or close your file and bank its total. Keep going until everyone has closed or been debunked.'),
+  ('Hoaxes', 'Your first hoax is a warning. A second one debunks your case, and you score 0 for the round. When only one hunter is still flipping, they get at most 2 more flips.'),
+  ('Scoring and winning', 'A file with all five kinds of evidence earns 6 extra points. When someone has 150 or more at the end of a round, the highest total wins.'),
+  ('Your first game', 'Lucky Charm: in your first game only, you are not debunked until your third hoax.')],
+ 'Liftoff Ledger': [
+  ('What is in the box', '28 cards: payloads 1 to 20, a second copy of 8 to 13, and 2 comets. Print a rocket page for each player.'),
+  ('A turn', 'Flip one card. Everyone writes that number in any empty box on their own rocket, all at once. A comet fits anywhere. After 15 flips every box is full.'),
+  ('Scoring', 'Neighboring boxes that never go down make a run. Equal numbers are fine. A run of 2 scores 3, 3 scores 6, 4 scores 10 and 5 scores 15. A box on its own scores 0. Ties go to the longest single run.'),
+  ('Playing alone', 'Beat 40 for a good launch and 55 for a perfect orbit.'),
+  ('A tip', 'Put low numbers near the launch pad and high numbers near the nose, and leave room in the middle.')],
+ 'Off the Scale': [
+  ('What is in the box', '11 target cards (0 to 10) and 25 scale cards with two scales each, such as Cozy to Creepy place to spend the night, plus a page for guesses.'),
+  ('A turn with two teams', 'One player looks at a secret number from 0 to 10 and names one thing that sits right there on the scale. Their team talks it over and agrees on a number.'),
+  ('Scoring', 'An exact guess scores 4, off by 1 scores 3 and off by 2 scores 2. If the guess missed, the other team calls Higher or Lower and scores 1 if they are right. The highest total after 8 clues wins.'),
+  ('With three players', 'Everyone plays for themselves. Guessers write their numbers in secret and score 3 for exact or 1 for off by 1. The clue giver scores 1 for each guess within 1.')],
+ 'The Sealed File': [
+  ('What is in the box', '18 cards: 6 suspects, 6 places and 6 motives. There are also Yes and No answer cards and a notebook page for each detective.'),
+  ('Setting up', 'Seal one suspect, one place and one motive in the case file without looking. Deal out the rest evenly, and put any extras face up.'),
+  ('Asking', 'On your turn, name a suspect, a place and a motive. Every other player slides you a Yes or No card face down, Yes if they hold any of the three. Then pick one Yes player, who secretly shows you one matching card.'),
+  ('Solving it', 'At the end of each round anyone may write down an accusation. All are revealed together. A wrong accuser is out but still answers questions. If several are right, whoever can correctly place the most other cards wins.'),
+  ('Your first game', 'Rookie Detective: in your first game only, peek at one card in the case file before you start.')],
+ 'Ember Watch': [
+  ('What is in the box', '48 power cards in four suits (Fire, Ward, Light and Hearth), 12 threat cards, a night track and ember tokens.'),
+  ('A night', 'Flip a threat card to see its suit, and read its strength from the night track. About that suit, each player may say only strong, some or none. Then each player adds 0, 1 or 2 cards face down.'),
+  ('Did it hold?', 'Reveal the cards. Those in the threat suit count their value and any other card counts 1. If the total is too low, the team loses an ember. Each player draws just 1 card a night, so spending too much now hurts later.'),
+  ('Winning together', 'Get through night 10 with at least one ember left. Start with 4 embers on Easy, 3 on Normal or 2 on Hard. A table with a first-time player uses Easy.')],
+ 'Bone Rumble': [
+  ('What is in the box', 'Bone cards for four dinosaurs (T. rex, Triceratops, Stegosaurus and Brachiosaurus), each with a skull, ribs, legs and tail, plus rockslide cards and a round tracker.'),
+  ('A turn', 'Flip cards one at a time. Keep a bone you need in your dig. Give away one you already have to a player who needs it. Stop whenever you like, and your bones are safe in your museum.'),
+  ('Rockslides', 'The first rockslide is a rumble. The second one caves in your dig, and you lose the bones from this turn. Players under 6 can survive two rumbles.'),
+  ('Winning', 'After 6 rounds, a full skeleton scores 5 points and every other bone scores 1. Bones found in the last round or two score 1 extra. The most points wins.')],
+ 'Siren Squad': [
+  ('What is in the box', 'A town board with 8 places on a ring road, 4 vehicles, 32 trouble cards, 4 siren cards and tokens.'),
+  ('A turn', 'Flip a trouble card and put its token on that place. Then move any one vehicle up to 3 places. It fixes every trouble of its own kind where it stops.'),
+  ('Sirens and levels', 'A siren card means flip 2 more trouble cards. Easy uses no siren cards, Normal uses 2 and Hard uses all 4.'),
+  ('Winning together', 'The team wins if the town is still safe when the last trouble card is flipped. You lose if any place gets 3 troubles, or if 10 are out at once.')],
+ 'Rocket Pups': [
+  ('What is in the box', 'A 25-space board from Earth to the Moon, 4 rocket tokens and 34 cards: boosts of 1, 2 and 3, meteors and shields.'),
+  ('A turn', 'Play one card, then draw back up to 3. A boost flies you that many spaces. A meteor knocks a rocket ahead of you back 3 spaces. Keep a shield in your hand to block a meteor.'),
+  ('On the board', 'A star flies you 1 more space, a wormhole jumps you ahead, and an asteroid makes you miss your next turn.'),
+  ('Winning', 'The first pup to reach the Moon wins.')],
+ 'Alien Pet Roundup': [
+  ('What is in the box', '32 alien cards, 4 each of 8 goofy pets, and 4 Tractor Beam cards.'),
+  ('A turn', 'Ask any player for a kind of alien you already hold. If they have some, they give you all of them and you ask again. If not, they say Blast off! and you draw a card.'),
+  ('Tractor Beam', 'Play it at the start of your turn to take one card from any player without looking.'),
+  ('Winning', 'Lay down all 4 of a kind to send that family home. When all 8 families are home, the most families wins, and a tie is a shared win. Players under 6 get 3 Ask Again tokens.')],
+ 'Unicorn Cupcake Shop': [
+  ('A turn', 'Take one cupcake from the 4 on the counter or from the top of the deck. Put it on the tray spot that matches its number of sprinkles. If that spot is full, you may swap them or discard the new one.'),
+  ('Rainbow Unicorns', 'A Rainbow Unicorn cupcake fits any empty spot.'),
+  ('Scoring', 'When anyone fills all 6 spots, finish the round. Score 1 point for each cupcake, 1 for each touching pair with the same frosting, and 3 for a full tray.'),
+  ('Little Baker', 'Players under 6 take 1 cupcake from the counter before the game starts.')],
+ 'Mud Pit Rally': [
+  ('What is in the box', '12 track cards that make a winding road, 36 speed cards numbered 1 to 4, and 4 monster trucks to cut out.'),
+  ('A turn', 'Play one of your 4 speed cards and drive that many spaces. Then draw a new card.'),
+  ('Ramps, mud and bumps', 'A ramp jumps you 2 more spaces. A mud pit makes you miss your next turn. Land on another truck and you push it back 1 space.'),
+  ('Winning', 'The first truck past the finish wins. Younger drivers start a few spaces ahead.')],
+ 'Bug Block Party': [
+  ('What is in the box', '45 bug cards: ladybugs, bees, beetles, butterflies and snails, 9 of each.'),
+  ('A turn', 'Take one bug from the 4 in the market and place it in your own 3 by 3 apartment block. Once a bug is placed it stays put.'),
+  ('Winning', 'After everyone has placed 9 bugs, score 1 point for every pair of matching bugs that touch side by side. The most points wins, and a tie is a shared win.'),
+  ('Little Bug bonus', 'Young players add a small bonus at the end: 1 point with two players, 2 with three and 3 with four.')],
+ 'Puppy Playground': [
+  ('What is in the box', '30 puppy cards from size 1 to size 5, and 6 play spot cards showing 2 to 5 treats.'),
+  ('A round', 'Lay out 3 play spots and deal 3 puppies to each player. Everyone secretly picks a puppy and puts it by the spot they want. Flip them all together, then draw back up to 3.'),
+  ('Winning', 'After 6 rounds, the biggest total of puppies at each spot wins its treats. With 3 or 4 players, second place there gets 1 treat. The most treats wins.'),
+  ('Little Pup', 'Players under 5 get 1 extra treat at the end.')],
+ 'Rainbow Railway': [
+  ('A turn', 'Take one car from the 4 in the station or from the top of the deck. Put it in the spot behind your engine that matches its number. If that spot is full, you may swap them or discard the new one.'),
+  ('Rainbow cars', 'A Rainbow car fits any empty spot and matches every color.'),
+  ('Scoring', 'When anyone fills all 6 spots, finish the round. Score 1 point for each car, 1 for each touching pair of the same color, and 3 for a full train.'),
+  ('Little Conductor', 'Players under 6 take 1 car from the station before the game starts.')],
+ 'Kitty Crayon Party': [
+  ('What you need', 'A kitten coloring page for each player, the crayon cards, and some crayons or markers.'),
+  ('A flip', 'Turn up 2 crayon cards. Everyone colors one spot on their own kitten that matches either color, all at the same time, so nobody waits for a turn. A Rainbow crayon matches any spot.'),
+  ('Stars', 'Finish a part of your kitten, such as the ears or the bow, to color 2 stars. The first to finish the whole kitten colors 3 more. The most stars wins.'),
+  ('Little Artist', 'Players under 6 keep a rainbow crayon card of their own to use once, when neither color fits.')],
+ 'Hard Hat Crew': [
+  ('The idea', 'An easy first rummy game. Collect four matching machines, such as four diggers. A Hard Hat card counts as any machine.'),
+  ('A turn', 'Start with 4 cards. Take the top card of the deck or the discard pile, then discard one.'),
+  ('Scoring', 'Shout Job done! when you have four of a kind, and score 2 points. Everyone else scores 1 for each pair of matching machines in their hand.'),
+  ('Winning', 'Play 4 jobs, with a new player starting each one. The most points wins. Players under 6 get 5 cards instead of 4.')],
+ 'Ice Cream Orders': [
+  ('What is in the box', '40 scoop cards in 5 flavors, 4 sprinkles cards that count as any flavor, and 15 order tickets.'),
+  ('A turn', 'Do one of two things. Serve an order if your scoops match a showing ticket, and keep the ticket. Or take 2 scoops from the counter or the deck. You can hold up to 5.'),
+  ('Winning', 'When the last ticket is turned up, finish the round. Every scoop on your tickets is 1 point, and the most points wins.'),
+  ('Little Scooper', 'Players under 6 take 3 scoops on their turn instead of 2.')],
+ 'Seashell Sort': [
+  ('What you need', 'The shell and starfish cards, a shell page for each player, and a pencil or crayon each.'),
+  ('A flip', 'Turn up a card. Everyone writes that number in any empty shell on their own page. Each row must go from small to big, and equal numbers can sit side by side. If it fits nowhere, skip it.'),
+  ('Starfish', 'A starfish fits in any empty shell. Players under 6 also keep one of their own to use once, when a number fits nowhere.'),
+  ('Winning', 'After 14 flips, score 1 point for each filled shell and 2 more for each full row. Tip: small numbers go near the left and big ones near the right.')],
+ 'Fishing Hole Penguins': [
+  ('A round', 'Turn up 3 ice holes, each showing some fish. Everyone secretly picks left, middle or right, then all flip their cards together.'),
+  ('Catching fish', 'If you are alone at a hole, you catch all its fish. If penguins share a hole, the one furthest behind catches them. If those penguins are tied, the youngest player does.'),
+  ('Winning', 'After 8 rounds, the penguin furthest along the fish-count page wins. A tie is a shared win.'),
+  ('An example', 'The holes show 2, 6 and 3. Noah and Grandpa both pick the 6. Noah is behind, so he catches the 6 fish. Mia is alone at the 3 and catches 3.')],
+})
